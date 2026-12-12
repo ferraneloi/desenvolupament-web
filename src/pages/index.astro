@@ -81,6 +81,33 @@ const totalParts = courses.reduce((sum, course) => sum + course.parts.length, 0)
       </p>
     </section>
 
+    <!-- Secció d'exercicis -->
+    <section class="border-t border-border py-10 bg-secondary/30">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <div>
+          <p class="eyebrow">Pràctica</p>
+          <h2 class="mt-1 font-heading text-2xl font-semibold tracking-tight">Exercicis proposats</h2>
+        </div>
+      </div>
+      
+      <div class="max-w-3xl">
+        <p class="text-base leading-relaxed text-foreground/80 mb-6">
+          Recopilació completa de tots els exercicis d'HTML, CSS i JavaScript, organitzats per seccions
+          i numerats per facilitar-ne el seguiment i la pràctica progressiva.
+        </p>
+        
+        <a
+          href="/exercicis"
+          class="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 shadow-sm transition-all"
+        >
+          Veure tots els exercicis
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
     <!-- Secció d'enllaços d'interès / Recursos externs -->
     <section id="enllacos" class="border-t border-border py-12">
       <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">

@@ -29,6 +29,7 @@ export default function SiteHeader() {
               {course.label}
             </a>
           ))}
+          <a href="/exercicis" className={base}>Exercicis</a>
           <a
             href="/playground"
             target="_blank"
@@ -78,6 +79,9 @@ export default function SiteHeader() {
                 {course.label}
               </a>
             ))}
+            <a href="/exercicis" className={base} onClick={() => setMobileOpen(false)}>
+              Exercicis
+            </a>
             <a
               href="/playground"
               target="_blank"

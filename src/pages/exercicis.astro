@@ -1,0 +1,165 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { cursosAmbExercicis, getTotalExercises } from '../lib/exercicis.js';
+
+const totalExercicis = getTotalExercises();
+
+// Colors per a cada curs
+const colorClasses = {
+  orange: {
+    badge: 'bg-orange-500/10 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300',
+    border: 'border-orange-200 dark:border-orange-800',
+    heading: 'text-orange-700 dark:text-orange-300'
+  },
+  blue: {
+    badge: 'bg-blue-500/10 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
+    border: 'border-blue-200 dark:border-blue-800',
+    heading: 'text-blue-700 dark:text-blue-300'
+  },
+  yellow: {
+    badge: 'bg-yellow-500/10 text-yellow-700 dark:bg-yellow-500/20 dark:text-yellow-300',
+    border: 'border-yellow-200 dark:border-yellow-800',
+    heading: 'text-yellow-700 dark:text-yellow-300'
+  }
+};
+---
+
+<MainLayout
+  title="Tots els exercicis proposats — Pràctica HTML, CSS i JavaScript"
+  description="Recopilació completa de tots els exercicis proposats als cursos d'HTML, CSS i JavaScript, organitzats per seccions i numerats."
+>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Capçalera -->
+    <section class="border-b border-border pb-6 mb-8">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <div>
+          <p class="eyebrow mb-2">Pràctica · Exercicis proposats</p>
+          <h1 class="font-heading text-3xl sm:text-4xl font-semibold leading-[1.1] tracking-tight">
+            Tots els exercicis del curs
+          </h1>
+        </div>
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+        >
+          ← Torna a l'inici
+        </a>
+      </div>
+      <p class="mt-3 text-base leading-relaxed text-foreground/80 max-w-2xl">
+        Recopilació completa dels <strong class="font-mono text-foreground">{totalExercicis}</strong> exercicis proposats
+        als cursos d'<strong>HTML</strong>, <strong>CSS</strong> i <strong>JavaScript</strong>,
+        organitzats per seccions i numerats segons l'apartat corresponent.
+      </p>
+    </section>
+
+    <!-- Llista d'exercicis per cada curs -->
+    {cursosAmbExercicis.map((curs) => {
+      const colors = colorClasses[curs.color];
+      let exerciseCounter = 1;
+      
+      return (
+        <section class="mb-12">
+          <!-- Capçalera del curs -->
+          <div class="flex items-center gap-3 mb-6">
+            <span class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${colors.badge}`}>
+              {curs.name}
+            </span>
+            <h2 class={`font-heading text-2xl font-semibold tracking-tight ${colors.heading}`}>
+              Exercicis de {curs.name}
+            </h2>
+          </div>
+
+          <!-- Blocs temàtics (parts) -->
+          {curs.parts.map((part, partIndex) => {
+            if (part.chapters.length === 0) return null;
+            
+            return (
+              <div class="mb-8">
+                <h3 class="font-heading text-lg font-semibold tracking-tight mb-4 text-foreground/90">
+                  {partIndex + 1}. {part.title}
+                </h3>
+
+                <!-- Capítols amb exercicis -->
+                <div class="space-y-4">
+                  {part.chapters.map((chapter) => {
+                    const currentNumber = exerciseCounter++;
+                    
+                    return (
+                      <article class={`rounded-xl border ${colors.border} bg-card p-5 transition-all hover:shadow-md`}>
+                        <!-- Capçalera del capítol -->
+                        <div class="flex items-start gap-3 mb-3">
+                          <span class={`inline-flex items-center justify-center rounded-lg px-2.5 py-1 text-sm font-bold font-mono ${colors.badge}`}>
+                            {curs.id.toUpperCase()}-{currentNumber}
+                          </span>
+                          <div class="flex-1">
+                            <h4 class="font-heading text-base font-semibold tracking-tight leading-snug">
+                              {chapter.title}
+                            </h4>
+                          </div>
+                        </div>
+
+                        <!-- Enunciat de l'exercici -->
+                        <div class="pl-14">
+                          <div 
+                            class="text-sm leading-relaxed text-foreground/80 prose prose-sm max-w-none"
+                            set:html={chapter.exercise.brief}
+                          />
+                          
+                          {chapter.exercise.hint && (
+                            <details class="mt-3 group">
+                              <summary class="cursor-pointer text-xs font-medium text-primary hover:text-primary/80 inline-flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                                Pista
+                              </summary>
+                              <div class="mt-2 pl-5 text-xs leading-relaxed text-muted-foreground">
+                                {chapter.exercise.hint}
+                              </div>
+                            </details>
+                          )}
+
+                          <a
+                            href={`/${curs.id}/capitol/${chapter.slug}`}
+                            class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:text-primary/80 transition-colors"
+                          >
+                            Veure capítol complet <span class="transition-transform group-hover:translate-x-0.5">→</span>
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </section>
+      );
+    })}
+
+    <!-- Peu de pàgina amb resum -->
+    <section class="border-t border-border pt-8 mt-12">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-sm text-muted-foreground leading-relaxed">
+          Aquests exercicis estan pensats per reforçar els conceptes de cada capítol.
+          No cal fer-los tots: tria els que et resultin útils segons el teu nivell.
+          Pots tornar aquí sempre que vulguis repassar.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 shadow-sm"
+          >
+            Torna als cursos
+          </a>
+          <a
+            href="/playground"
+            class="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary"
+          >
+            Obre el Playground
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>
