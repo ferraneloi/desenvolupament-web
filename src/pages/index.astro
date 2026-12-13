@@ -194,6 +194,293 @@ const totalParts = courses.reduce((sum, course) => sum + course.parts.length, 0)
           </span>
         </a>
       </div>
+
+      <!-- Recursos complementaris ordenats -->
+      <div class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2.5">
+          <h3 class="font-heading text-lg font-semibold tracking-tight">Més recursos i eines recomanades</h3>
+          <p class="text-xs text-muted-foreground">Documentació, multimèdia, referències i prototipatge</p>
+        </div>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <!-- 1) Emmet & 2) Multimèdia -->
+          <div class="flex flex-col gap-4">
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                1 · Emmet
+              </span>
+              <h4 class="mt-2.5 font-heading text-base font-semibold">Abreviatures d'Emmet</h4>
+              <p class="mt-1 text-xs text-muted-foreground leading-relaxed">
+                Guia ràpida per escriure HTML i CSS molt més de pressa amb dreceres.
+              </p>
+              <a
+                href="https://docs.emmet.io/cheat-sheet/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+              >
+                Emmet Cheat Sheet →
+              </a>
+            </div>
+
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <span class="inline-flex items-center rounded-full bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">
+                2 · Multimèdia
+              </span>
+              <h4 class="mt-2.5 font-heading text-base font-semibold">Fitxers d'àudio i vídeo de prova</h4>
+              <p class="mt-1 text-xs text-muted-foreground leading-relaxed">
+                Mostres gratuïtes per practicar amb les etiquetes <code>&lt;audio&gt;</code> i <code>&lt;video&gt;</code>.
+              </p>
+              <ul class="mt-3 space-y-1.5 text-xs">
+                <li>
+                  <a href="https://file-examples-download.com/?page_id=9" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Fitxers d'àudio de mostra →
+                  </a>
+                </li>
+                <li>
+                  <a href="https://file-examples-download.com/?page_id=7" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Fitxers de vídeo de mostra →
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3) Recursos HTML -->
+          <div class="rounded-2xl border border-border bg-card p-5">
+            <span class="inline-flex items-center rounded-full bg-orange-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
+              3 · Recursos HTML
+            </span>
+            <h4 class="mt-2.5 font-heading text-base font-semibold">Documentació i guies HTML</h4>
+            <ul class="mt-3 space-y-2 text-xs text-foreground/85">
+              <li>
+                <a href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Documentació oficial (WHATWG)
+                </a>
+              </li>
+              <li>
+                <a href="https://lenguajehtml.com/html/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Lenguaje HTML
+                </a>
+              </li>
+              <li>
+                <a href="https://developer.mozilla.org/es/docs/Web/HTML/Reference" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Referència HTML a Mozilla (MDN)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.mclibre.org/consultar/htmlcss/html/html-xhtml-diferencias.html" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Diferències HTML vs XHTML
+                </a>
+              </li>
+              <li>
+                <a href="https://www.mclibre.org/consultar/htmlcss/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Lliçons d'HTML i CSS a mclibre
+                </a>
+              </li>
+              <li>
+                <a href="https://html-css-js.com/html/tags/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Referència de totes les etiquetes HTML
+                </a>
+              </li>
+              <li>
+                <a href="https://htmlcolorcodes.com/color-names/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                  Codis i noms de colors HTML
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 4) Recursos CSS & 5) Prototips -->
+          <div class="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <span class="inline-flex items-center rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+                4 · Recursos CSS
+              </span>
+              <h4 class="mt-2.5 font-heading text-base font-semibold">Referències i propietats CSS</h4>
+              <ul class="mt-3 space-y-2 text-xs text-foreground/85">
+                <li>
+                  <a href="https://lenguajecss.com/css/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Lenguaje CSS
+                  </a>
+                </li>
+                <li>
+                  <a href="https://developer.mozilla.org/es/docs/Web/CSS/Reference" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Referència CSS a Mozilla (MDN)
+                  </a>
+                </li>
+                <li>
+                  <a href="http://www-db.deis.unibo.it/courses/TW/DOCS/w3schools/cssref/css_selectors.asp.html#gsc.tab=0" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Selectors i propietats CSS
+                  </a>
+                </li>
+                <li>
+                  <a href="https://web4college.com/css-play/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    300 propietats de CSS
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.w3.org/Style/CSS/all-properties.en.html" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Totes les propietats CSS (W3C)
+                  </a>
+                </li>
+                <li>
+                  <a href="http://www.flexiblewebbook.com/files.html" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Pàgina Flexible Web Design
+                  </a>
+                </li>
+                <li>
+                  <a href="https://whatunit.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Quines unitats utilitzar (WhatUnit)
+                  </a>
+                </li>
+              </ul>
+
+              <h5 class="mt-4 border-t border-border pt-3 font-heading text-sm font-semibold">CSS Games</h5>
+              <ul class="mt-2 space-y-1.5 text-xs text-foreground/85">
+                <li>
+                  <a href="https://css-speedrun.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    CSS Speedrun
+                  </a>
+                </li>
+                <li>
+                  <a href="https://flukeout.github.io/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    CSS Diner
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.guess-css.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Guess CSS
+                  </a>
+                </li>
+                <li>
+                  <a href="https://cssgridgarden.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Grid Garden
+                  </a>
+                </li>
+                <li>
+                  <a href="http://www.flexboxdefense.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Flexbox Defense
+                  </a>
+                </li>
+                <li>
+                  <a href="https://flexboxfroggy.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Flexbox Froggy
+                  </a>
+                </li>
+                <li>
+                  <a href="https://codingfantasy.com/games/flexboxadventure" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Flexbox Adventure
+                  </a>
+                </li>
+                <li>
+                  <a href="https://knightsoftheflexboxtable.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Knights Of The Flexbox Table
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <span class="inline-flex items-center rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+                5 · Prototips
+              </span>
+              <h4 class="mt-2.5 font-heading text-base font-semibold">Pàgines per fer prototips</h4>
+              <ul class="mt-3 space-y-1.5 text-xs text-foreground/85">
+                <li><a href="https://mockflow.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">MockFlow</a></li>
+                <li><a href="https://proto.io/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Proto.io</a></li>
+                <li><a href="https://webflow.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Webflow</a></li>
+                <li><a href="https://ninjamock.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">NinjaMock</a></li>
+                <li>
+                  <a href="https://www.iebschool.com/hub/herramientas-prototipado-analitica-usabilidad/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                    Eines de prototipatge i usabilitat (IEBS)
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6) Extensions útils per VS Code -->
+      <div id="extensions-vscode" class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2.5">
+          <h3 class="font-heading text-lg font-semibold tracking-tight">Extensions útils per a Visual Studio Code</h3>
+          <p class="text-xs text-muted-foreground">Recomanacions per treballar més còmodament amb VS Code</p>
+        </div>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-border bg-card p-5">
+            <span class="inline-flex items-center rounded-full bg-slate-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:bg-slate-500/20 dark:text-slate-300">
+              Extensions generals
+            </span>
+            <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-muted-foreground">
+              <li>
+                <strong class="text-foreground">Settings Sync:</strong> Per sincronitzar la vostra configuració de Visual Studio Code entre diferents màquines.
+              </li>
+              <li>
+                <strong class="text-foreground">vscode-icons:</strong> Icones per a Visual Studio Code.
+              </li>
+              <li>
+                <strong class="text-foreground">Zoom Bar:</strong> Permet ampliar la mida de text del codi des de la barra d'estat i seleccionar el zoom.
+              </li>
+              <li>
+                <strong class="text-foreground">Project Manager:</strong> Per gestionar diferents projectes i no haver d'arrossegar sempre carpetes al VS Code
+                (<a href="https://www.youtube.com/watch?v=Txew68HVr0Y" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">vídeo explicatiu</a>).
+              </li>
+              <li>
+                <strong class="text-foreground">Bracket Pair Colorizer 2:</strong> Permet que les claus d'obertura i tancament <code>{`{ }`}</code> surtin amb colors per parelles per facilitar la lectura del codi (per exemple en llenguatges com Java).
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-border bg-card p-5">
+            <span class="inline-flex items-center rounded-full bg-orange-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
+              Per a HTML i CSS
+            </span>
+            <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-muted-foreground">
+              <li>
+                <strong class="text-foreground">Live Server:</strong> Servidor local amb capacitat de recarregar automàticament a mesura que modifiqueu fitxers de la web que esteu creant.
+              </li>
+              <li>
+                <strong class="text-foreground">CSS Peek:</strong> Permet seleccionar i consultar des del CSS els valors dels <code>id</code> i <code>class</code> que hi ha als fitxers HTML.
+              </li>
+              <li>
+                <strong class="text-foreground">Auto Close Tag:</strong> Permet en HTML/XML que cada cop que afegim una etiqueta es creï automàticament la de tancament.
+              </li>
+              <li>
+                <strong class="text-foreground">Auto Rename Tag:</strong> Permet que quan canviem una etiqueta també es canviï la de tancament.
+              </li>
+              <li>
+                <strong class="text-foreground">Prettier - Code Formatter:</strong> Per donar format al vostre codi HTML/CSS i mostrar-lo de manera més ordenada.
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-border bg-card p-5">
+            <span class="inline-flex items-center rounded-full bg-teal-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-teal-700 dark:bg-teal-500/20 dark:text-teal-300">
+              Per a XML
+            </span>
+            <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-muted-foreground">
+              <li>
+                <strong class="text-foreground">XML:</strong> Suport per al llenguatge XML.
+              </li>
+              <li>
+                <strong class="text-foreground">XML Format:</strong> Per donar format a fitxers XML.
+              </li>
+              <li>
+                <strong class="text-foreground">Pretty XML:</strong> Per formatar automàticament el text.
+              </li>
+              <li>
+                <strong class="text-foreground">Beautify:</strong> També per formatar automàticament el text.
+              </li>
+              <li>
+                <strong class="text-foreground">XML Tools:</strong> Per formatar llenguatges XML, XQuery i XPath.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 

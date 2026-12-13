@@ -158,6 +158,13 @@ export default {
 </div>`,
           note: "Un <code>z-index</code> enorme no guanya mai sobre un element d'un context d'apilament superior: revisa els <code>position</code> i els <code>transform</code> dels pares.",
         },
+        {
+          title: "Laboratori interactiu i reptes de posicionament",
+          body: `
+            <p>Posa en pràctica el flux normal, <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code> i <code>z-index</code> editant el codi HTML i CSS en directe, o supera els 7 reptes pràctics del laboratori.</p>
+          `,
+          widget: "positioning-lab",
+        },
       ],
       exercise: {
         brief:

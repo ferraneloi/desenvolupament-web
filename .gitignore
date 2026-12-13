@@ -32,3 +32,9 @@ Thumbs.db
 !.env.example
 
 .vercel
+
+# Fitxers locals / documentacio interna no publicada
+EXERCICIS-INFO.md
+guia_posicionament_natiu_CSS.html
+INFORME-REVISIO.md
+links.txt

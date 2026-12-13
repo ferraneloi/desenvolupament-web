@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import CodeBlock from "./CodeBlock.jsx";
 import ExerciseCard from "./ExerciseCard.jsx";
 import AttributesExplorer from "./AttributesExplorer.jsx";
+import PositioningLab from "./PositioningLab.jsx";
 
 export default function ChapterBody({ chapter }) {
   return (
@@ -51,6 +52,7 @@ export default function ChapterBody({ chapter }) {
               ) : null}
 
               {section.widget === "attributes" ? <AttributesExplorer /> : null}
+              {section.widget === "positioning-lab" ? <PositioningLab /> : null}
 
               {section.code ? (
                 <CodeBlock
