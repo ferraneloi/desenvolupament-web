@@ -71,6 +71,8 @@ export default function ChapterBody({ chapter }) {
                   defaultTab={section.defaultTab}
                   htmlTitle={section.htmlTitle}
                   previewHeight={section.previewHeight}
+                  sectionRef={`${chapter.number}.${index + 1}`}
+                  sectionTitle={section.title}
                 />
               ) : null}
 

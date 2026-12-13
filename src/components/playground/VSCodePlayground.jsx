@@ -233,7 +233,8 @@ function buildPreview(files) {
     }
   }
 
-  let doc = files["index.html"]?.content || "<p>Cap fitxer index.html</p>";
+  const htmlKey = files["index.html"] ? "index.html" : Object.keys(files).find((k) => k.endsWith(".html"));
+  let doc = (htmlKey && files[htmlKey]?.content) || "<p>Cap fitxer HTML</p>";
 
   // Replace relative references to known file paths with their Blob URLs
   for (const [path, blobUrl] of Object.entries(blobMap)) {
@@ -558,6 +559,41 @@ export default function VSCodePlayground({ initialFiles = null }) {
   const iframeRef      = useRef(null);
   const debounceRef    = useRef(null);
   const folderInputRef = useRef(null);
+  const mainPaneRef    = useRef(null);
+
+  // Resizable panels
+  const [sidebarWidth, setSidebarWidth]   = useState(224);
+  const [editorPercent, setEditorPercent] = useState(50);
+  const [resizing, setResizing]           = useState(null); // null | "sidebar" | "split"
+
+  useEffect(() => {
+    if (!resizing) return;
+    function onMouseMove(e) {
+      if (resizing === "sidebar") {
+        const next = Math.min(480, Math.max(150, e.clientX));
+        setSidebarWidth(next);
+      } else if (resizing === "split" && mainPaneRef.current) {
+        const rect = mainPaneRef.current.getBoundingClientRect();
+        if (rect.width > 0) {
+          const pct = ((e.clientX - rect.left) / rect.width) * 100;
+          setEditorPercent(Math.min(80, Math.max(20, pct)));
+        }
+      }
+    }
+    function onMouseUp() {
+      setResizing(null);
+    }
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+    return () => {
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+    };
+  }, [resizing]);
 
   const project     = projects.find((p) => p.id === activeProjectId) || projects[0];
   const files       = project?.files || DEFAULT_FILES;
@@ -618,6 +654,31 @@ export default function VSCodePlayground({ initialFiles = null }) {
   // ── Persist
   useEffect(() => { saveProjects(projects); }, [projects]);
   useEffect(() => { localStorage.setItem(ACTIVE_KEY, activeProjectId); }, [activeProjectId]);
+
+  // ── Sync when another tab/window imports a snippet into the Playground
+  useEffect(() => {
+    function syncFromStorage() {
+      const storedProjects = readProjects();
+      const storedActive = localStorage.getItem(ACTIVE_KEY);
+      if (storedProjects && storedProjects.length) {
+        setProjects(storedProjects);
+      }
+      if (storedActive) {
+        setActiveProjectId(storedActive);
+      }
+    }
+    function onStorage(e) {
+      if (e.key === STORAGE_KEY || e.key === ACTIVE_KEY) {
+        syncFromStorage();
+      }
+    }
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", syncFromStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", syncFromStorage);
+    };
+  }, []);
 
   // ─── File mutations ──────────────────────────────────────────
   function updateFile(path, content) {
@@ -1250,10 +1311,11 @@ export default function VSCodePlayground({ initialFiles = null }) {
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
         {sidebarOpen && (
-          <aside
-            className="flex w-56 flex-col border-r"
-            style={{ background: T.bg, borderColor: T.border, color: T.text }}
-          >
+          <>
+            <aside
+              className="flex shrink-0 flex-col border-r"
+              style={{ width: `${sidebarWidth}px`, background: T.bg, borderColor: T.border, color: T.text }}
+            >
             {/* Project selector */}
             <div className="relative border-b px-3 py-2" style={{ borderColor: T.border }}>
               <button
@@ -1419,15 +1481,30 @@ export default function VSCodePlayground({ initialFiles = null }) {
               </div>
             </div>
           </aside>
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            title="Arrossega per canviar l'amplada dels fitxers (doble clic per restaurar)"
+            onMouseDown={() => setResizing("sidebar")}
+            onDoubleClick={() => setSidebarWidth(224)}
+            className={`w-1 shrink-0 cursor-col-resize transition-colors ${
+              resizing === "sidebar" ? "bg-primary" : "hover:bg-primary/60"
+            }`}
+            style={{ background: resizing === "sidebar" ? undefined : T.border }}
+          />
+          </>
         )}
 
         {/* Editor + Preview */}
-        <div className="flex flex-1 overflow-hidden">
+        <div ref={mainPaneRef} className="flex flex-1 min-w-0 overflow-hidden">
           {/* Editor */}
           {viewMode !== "preview" && (
-            <div className={`flex flex-col overflow-hidden border-r border-[#2f363b] ${
-              viewMode === "editor" ? "flex-1" : "flex-1"
-            }`}>
+            <div
+              className={`flex flex-col overflow-hidden min-w-0 ${
+                viewMode === "editor" ? "flex-1" : "shrink-0"
+              }`}
+              style={viewMode === "split" ? { width: `${editorPercent}%` } : undefined}
+            >
               {/* Tabs + Actions */}
               <div
                 className="flex items-center justify-between border-b"
@@ -1583,11 +1660,24 @@ export default function VSCodePlayground({ initialFiles = null }) {
             </div>
           )}
 
+          {/* Divisor Editor / Preview */}
+          {viewMode === "split" && (
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              title="Arrossega per canviar l'amplada entre Codi i Resultat (doble clic per restaurar)"
+              onMouseDown={() => setResizing("split")}
+              onDoubleClick={() => setEditorPercent(50)}
+              className={`w-1.5 shrink-0 cursor-col-resize transition-colors ${
+                resizing === "split" ? "bg-primary" : "hover:bg-primary/60"
+              }`}
+              style={{ background: resizing === "split" ? undefined : T.border }}
+            />
+          )}
+
           {/* Preview */}
           {viewMode !== "editor" && (
-            <div className={`flex flex-col overflow-hidden ${
-              viewMode === "preview" ? "flex-1" : "w-1/2"
-            }`}>
+            <div className="flex flex-1 min-w-0 flex-col overflow-hidden">
               <div
                 className="flex items-center gap-2 border-b px-3 py-2 text-xs"
                 style={{ background: T.bg, borderColor: T.border, color: T.text }}
@@ -1640,10 +1730,10 @@ export default function VSCodePlayground({ initialFiles = null }) {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-hidden">
+              <div className="flex-1 overflow-hidden relative">
                 <iframe
                   ref={iframeRef}
-                  className="h-full w-full border-0 bg-white"
+                  className={`h-full w-full border-0 bg-white ${resizing ? "pointer-events-none" : ""}`}
                   sandbox="allow-scripts allow-modals allow-forms allow-popups allow-same-origin"
                   srcDoc={previewDoc}
                   title="Vista prèvia del projecte"
