@@ -68,7 +68,10 @@ p + p { margin-top: 40px; } /* l'espai real entre els dos és 40px, no 64px */
   background: #f6f0e6;
   padding: 16px;
 }`,
-          previewHtml: `<div class="centrat"><p>Primer paràgraf.</p><p>Segon paràgraf, amb menys espai del que sembla.</p></div>`,
+          previewHtml: `<div class="centrat">
+  <p>Primer paràgraf.</p>
+  <p>Segon paràgraf, amb menys espai del que sembla.</p>
+</div>`,
         },
         {
           title: "Desbordament (overflow) i text llarg",
@@ -174,7 +177,10 @@ p + p { margin-top: 40px; } /* l'espai real entre els dos és 40px, no 64px */
   padding: 32px;
   border-radius: 12px;
 }`,
-          previewHtml: `<div class="portada"><h3 style="margin:0;color:#fff">Curs d'HTML i CSS</h3><p style="margin:6px 0 0;color:#f0ece4">Text llegible gràcies a la capa fosca.</p></div>`,
+          previewHtml: `<div class="portada">
+  <h3 style="margin:0;color:#fff">Curs d'HTML i CSS</h3>
+  <p style="margin:6px 0 0;color:#f0ece4">Text llegible gràcies a la capa fosca.</p>
+</div>`,
         },
       ],
       exercise: {
@@ -212,7 +218,9 @@ p + p { margin-top: 40px; } /* l'espai real entre els dos és 40px, no 64px */
   max-width: 68ch;
   margin: 0 0 1rem;
 }`,
-          previewHtml: `<article><p>Un text llarg es llegeix millor si la línia no és massa ampla i si hi ha aire entre les línies. Aquest paràgraf ho aplica i, per tant, és més còmode de seguir amb la vista.</p></article>`,
+          previewHtml: `<article>
+  <p>Un text llarg es llegeix millor si la línia no és massa ampla i si hi ha aire entre les línies. Aquest paràgraf ho aplica i, per tant, és més còmode de seguir amb la vista.</p>
+</article>`,
         },
         {
           title: "Alineació i espaiat",
@@ -232,7 +240,8 @@ p + p { margin-top: 40px; } /* l'espai real entre els dos és 40px, no 64px */
   font-size: 11px;
   color: #b85c3a;
 }`,
-          previewHtml: `<h1 style="margin:0 0 8px">Títol centrat</h1><p class="overline">Etiqueta amb majúscules</p>`,
+          previewHtml: `<h1 style="margin:0 0 8px">Títol centrat</h1>
+<p class="overline">Etiqueta amb majúscules</p>`,
         },
         {
           title: "Decoracions i estats",
@@ -287,7 +296,9 @@ a:focus-visible {
 h1, h2 { font-family: Georgia, "Times New Roman", serif; }
 
 code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }`,
-          previewHtml: `<h2>Un títol amb serif</h2><p>El cos del text amb la tipografia del sistema.</p><p><code>codi en línia</code></p>`,
+          previewHtml: `<h2>Un títol amb serif</h2>
+<p>El cos del text amb la tipografia del sistema.</p>
+<p><code>codi en línia</code></p>`,
         },
         {
           title: "Carregar una tipografia externa",
@@ -326,7 +337,9 @@ code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }`,
 
 .destacat { font-weight: 700; }
 .italica { font-style: italic; }`,
-          previewHtml: `<h1>Un titular compacte</h1><p class="destacat">Text en negreta</p><p class="italica">Text en cursiva</p>`,
+          previewHtml: `<h1>Un titular compacte</h1>
+<p class="destacat">Text en negreta</p>
+<p class="italica">Text en cursiva</p>`,
         },
       ],
       exercise: {

@@ -55,7 +55,10 @@ export default {
   clip-path: inset(50%);
   white-space: nowrap;
 }`,
-          previewHtml: `<p>Abans</p><p class="amagat">No ocupo espai</p><p class="invisible">Ocupo espai però no em veus</p><p>Després</p>`,
+          previewHtml: `<p>Abans</p>
+<p class="amagat">No ocupo espai</p>
+<p class="invisible">Ocupo espai però no em veus</p>
+<p>Després</p>`,
         },
         {
           title: "Quan passar a Flexbox o Grid",
@@ -120,7 +123,10 @@ export default {
   padding: 2px 8px;
   border-radius: 999px;
 }`,
-          previewHtml: `<div class="targeta"><span class="etiqueta">NOU</span><p style="margin:0">Una targeta amb una etiqueta posicionada.</p></div>`,
+          previewHtml: `<div class="targeta">
+  <span class="etiqueta">NOU</span>
+  <p style="margin:0">Una targeta amb una etiqueta posicionada.</p>
+</div>`,
           note: "La propietat moderna <code>inset</code> és una drecera per a <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code> alhora. Per exemple, <code>inset: 0</code> fa que un element <code>absolute</code> o <code>fixed</code> cobreixi tot el seu contenidor.",
         },
         {
@@ -244,7 +250,10 @@ export default {
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; }
 }`,
-          previewHtml: `<div class="targeta"><img src="/images/picsum-1025-320x160.jpg" alt="Gos" style="max-width:100%;border-radius:8px"><p style="margin:10px 0 0">Passa el ratolí per veure el color.</p></div>`,
+          previewHtml: `<div class="targeta">
+  <img src="/images/picsum-1025-320x160.jpg" alt="Gos" style="max-width:100%;border-radius:8px">
+  <p style="margin:10px 0 0">Passa el ratolí per veure el color.</p>
+</div>`,
         },
         {
           title: "Transformacions 3D i perspectiva",
@@ -272,7 +281,9 @@ export default {
 .escena:hover .targeta-3d {
   transform: rotateY(14deg) rotateX(6deg) translateZ(10px);
 }`,
-          previewHtml: `<div class="escena"><div class="targeta-3d">Passa el ratolí per girar en 3D</div></div>`,
+          previewHtml: `<div class="escena">
+  <div class="targeta-3d">Passa el ratolí per girar en 3D</div>
+</div>`,
         },
       ],
       exercise: {
@@ -311,7 +322,10 @@ export default {
   padding: 20px;
   border-radius: 14px;
 }`,
-          previewHtml: `<div class="franja"><strong>Capçalera amb degradat</strong></div><div class="ratlles" style="margin-top:10px">Patró repetit</div>`,
+          previewHtml: `<div class="franja">
+  <strong>Capçalera amb degradat</strong>
+</div>
+<div class="ratlles" style="margin-top:10px">Patró repetit</div>`,
         },
         {
           title: "Degradats radials i cònics",
@@ -335,7 +349,12 @@ export default {
   place-items: center;
   font: 700 15px system-ui;
 }`,
-          previewHtml: `<div style="display:flex;gap:14px"><div class="rodo"></div><div class="anell"><span style="background:#fff;width:74px;height:74px;border-radius:50%;display:grid;place-items:center">65%</span></div></div>`,
+          previewHtml: `<div style="display:flex;gap:14px">
+  <div class="rodo"></div>
+  <div class="anell">
+    <span style="background:#fff;width:74px;height:74px;border-radius:50%;display:grid;place-items:center">65%</span>
+  </div>
+</div>`,
         },
         {
           title: "Text amb degradat i límits",

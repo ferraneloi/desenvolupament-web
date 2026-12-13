@@ -210,7 +210,9 @@ h4 + p { font-style: italic; }`,
 *, *::before, *::after {
   box-sizing: border-box;
 }`,
-          previewHtml: `<h1>Un títol</h1><h2>Un subtítol</h2><h3>Un títol petit</h3>`,
+          previewHtml: `<h1>Un títol</h1>
+<h2>Un subtítol</h2>
+<h3>Un títol petit</h3>`,
           table: {
             head: ["Selector", "Exemple", "Selecciona"],
             rows: [

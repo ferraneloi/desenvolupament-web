@@ -3,6 +3,8 @@ import CodeBlock from "./CodeBlock.jsx";
 import ExerciseCard from "./ExerciseCard.jsx";
 import AttributesExplorer from "./AttributesExplorer.jsx";
 import PositioningLab from "./PositioningLab.jsx";
+import FlexboxLab from "./FlexboxLab.jsx";
+import GridLab from "./GridLab.jsx";
 
 export default function ChapterBody({ chapter }) {
   return (
@@ -53,6 +55,8 @@ export default function ChapterBody({ chapter }) {
 
               {section.widget === "attributes" ? <AttributesExplorer /> : null}
               {section.widget === "positioning-lab" ? <PositioningLab /> : null}
+              {section.widget === "flexbox-lab" ? <FlexboxLab /> : null}
+              {section.widget === "grid-lab" ? <GridLab /> : null}
 
               {section.code ? (
                 <CodeBlock

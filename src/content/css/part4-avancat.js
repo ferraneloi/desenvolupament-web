@@ -52,7 +52,8 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 1024px) {
   .columna-lateral { display: block; }
 }`,
-          previewHtml: `<h1>Un titular fluid</h1><p>Canvia l'amplada de la finestra per veure com canvia la mida.</p>`,
+          previewHtml: `<h1>Un titular fluid</h1>
+<p>Canvia l'amplada de la finestra per veure com canvia la mida.</p>`,
         },
         {
           title: "Consultes de contenidor",
@@ -108,7 +109,10 @@ img { max-width: 100%; height: auto; }
     color: #fff;
   }
 }`,
-          previewHtml: `<div class="botons"><button class="boto-accio">Desar</button><button class="boto-accio">Compartir</button></div>`,
+          previewHtml: `<div class="botons">
+  <button class="boto-accio">Desar</button>
+  <button class="boto-accio">Compartir</button>
+</div>`,
         },
       ],
       exercise: {
@@ -164,7 +168,11 @@ input[type="email"] { border-color: #1f7a5c; }`,
 :where(ul, ol) { padding-left: 1.1rem; }
 
 article :is(h2, h3) + p { color: #4a4a45; }`,
-          previewHtml: `<h2>Subtítol</h2><p>Paràgraf just després del subtítol.</p><ul><li>Element de llista</li></ul>`,
+          previewHtml: `<h2>Subtítol</h2>
+<p>Paràgraf just després del subtítol.</p>
+<ul>
+  <li>Element de llista</li>
+</ul>`,
         },
         {
           title: ":has() i fórmules avançades",
@@ -221,7 +229,11 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
 }
 
 .fila > * { background: #fdf2d0; padding: 10px 14px; border-radius: 8px; }`,
-          previewHtml: `<div class="fila"><span>Un</span><span>Dos</span><span>Tres</span></div>`,
+          previewHtml: `<div class="fila">
+  <span>Un</span>
+  <span>Dos</span>
+  <span>Tres</span>
+</div>`,
         },
         {
           title: "Controlar els fills",
@@ -233,7 +245,10 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
           code: `.layout { display: flex; gap: 16px; }
 .lateral { flex: 0 0 160px; background: #e8f5ef; padding: 12px; border-radius: 8px; }
 .principal { flex: 1; background: #f6f0e6; padding: 12px; border-radius: 8px; }`,
-          previewHtml: `<div class="layout"><aside class="lateral">Lateral</aside><main class="principal">Contingut principal elàstic</main></div>`,
+          previewHtml: `<div class="layout">
+  <aside class="lateral">Lateral</aside>
+  <main class="principal">Contingut principal elàstic</main>
+</div>`,
         },
         {
           title: "Centrar i els errors típics",
@@ -251,7 +266,19 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
 }
 
 .hero > div { max-width: 40ch; text-align: center; }`,
-          previewHtml: `<div class="hero"><div><strong>Títol centrat</strong><p style="margin:6px 0 0">Text al mig de la caixa.</p></div></div>`,
+          previewHtml: `<div class="hero">
+  <div>
+    <strong>Títol centrat</strong>
+    <p style="margin:6px 0 0">Text al mig de la caixa.</p>
+  </div>
+</div>`,
+        },
+        {
+          title: "Manual interactiu i reptes de Flexbox",
+          body: `
+            <p>Practica en directe els eixos, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code>, <code>flex: 1</code> i <code>margin: auto</code>, i resol els 6 reptes interactius del laboratori.</p>
+          `,
+          widget: "flexbox-lab",
         },
       ],
       exercise: {
@@ -285,7 +312,14 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
 }
 
 .graella > div { background: #fdf2d0; padding: 18px; border-radius: 10px; }`,
-          previewHtml: `<div class="graella"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>`,
+          previewHtml: `<div class="graella">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+  <div>5</div>
+  <div>6</div>
+</div>`,
         },
         {
           title: "Col·locar elements",
@@ -306,7 +340,11 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
 .cap { grid-area: cap; background: #b85c3a; color: #fff; padding: 12px; border-radius: 8px; }
 .menu { grid-area: menu; background: #e8f5ef; padding: 12px; border-radius: 8px; }
 .contingut { grid-area: contingut; background: #f6f0e6; padding: 12px; border-radius: 8px; }`,
-          previewHtml: `<div class="disposicio"><header class="cap">Capçalera</header><nav class="menu">Menú</nav><main class="contingut">Contingut</main></div>`,
+          previewHtml: `<div class="disposicio">
+  <header class="cap">Capçalera</header>
+  <nav class="menu">Menú</nav>
+  <main class="contingut">Contingut</main>
+</div>`,
         },
         {
           title: "Graelles automàtiques",
@@ -327,6 +365,13 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
   <img src="/images/picsum-1025-400x300.jpg" alt="Gos">
   <img src="/images/picsum-1043-400x300.jpg" alt="Bosc">
 </div>`,
+        },
+        {
+          title: "Manual interactiu i reptes de CSS Grid",
+          body: `
+            <p>Experimenta en viu amb columnes en <code>fr</code>, <code>gap</code>, <code>span</code>, <code>grid-template-areas</code>, <code>place-items</code> i <code>auto-fit</code>, i posa't a prova amb els 6 reptes de graella.</p>
+          `,
+          widget: "grid-lab",
         },
       ],
       exercise: {
@@ -364,7 +409,10 @@ li:nth-child(n + 4):not(:last-child) { opacity: 0.5; }`,
   padding: 18px;
   border-radius: 12px;
 }`,
-          previewHtml: `<div class="targeta"><strong>Apareix suaument</strong><p style="margin:6px 0 0">Recarrega per tornar-ho a veure.</p></div>`,
+          previewHtml: `<div class="targeta">
+  <strong>Apareix suaument</strong>
+  <p style="margin:6px 0 0">Recarrega per tornar-ho a veure.</p>
+</div>`,
         },
         {
           title: "Repetició i moviment continu",
