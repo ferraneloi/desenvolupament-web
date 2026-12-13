@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, Eye, EyeOff, ExternalLink } from "lucide-react";
 import { highlight } from "../../lib/highlightCode.js";
-import { openPlaygroundPopup } from "../../lib/openPlayground.js";
+import { openSectionInPlayground } from "../../lib/playgroundExport.js";
 
 const CONSOLE_STYLE =
   "body{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;padding:14px;background:#fff;color:#1d2723}" +
@@ -184,121 +184,15 @@ export default function CodeBlock({
   }
 
   function sendToPlayground() {
-    const rawLabel = [sectionRef, sectionTitle || title].filter(Boolean).join(" ").trim() || "exemple";
-    const slugBase =
-      rawLabel
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 42) || "exemple";
-
-    const projectName = sectionRef && sectionTitle
-      ? `${sectionRef} · ${sectionTitle}`
-      : sectionTitle || title || "Exemple del curs";
-    const projectId = `exemple-${slugBase}`;
-
-    const htmlName = `${slugBase}.html`;
-    const cssName = `${slugBase}.css`;
-    const jsName = `${slugBase}.js`;
-
-    const files = {};
-    const openTabs = [];
-
-    const wrapHtmlDoc = (bodyContent, { cssFile, jsFile, includeBaseStyle } = {}) => {
-      const links = [
-        cssFile ? `  <link rel="stylesheet" href="${cssFile}">` : "",
-        jsFile ? `  <script src="${jsFile}" defer></script>` : "",
-      ].filter(Boolean).join("\n");
-      const baseStyle = includeBaseStyle
-        ? `  <style>
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      margin: 0;
-      padding: 18px;
-      background: #fff;
-      color: #23302b;
-      line-height: 1.55;
-    }
-  </style>\n`
-        : "";
-
-      if (/<html\b[^>]*>/i.test(bodyContent)) {
-        let doc = bodyContent;
-        if (links) {
-          if (/<\/head>/i.test(doc)) doc = doc.replace(/<\/head>/i, `${links}\n</head>`);
-          else if (/<head\b[^>]*>/i.test(doc)) doc = doc.replace(/<head\b[^>]*>/i, `$&\n${links}`);
-          else doc = `${links}\n${doc}`;
-        }
-        return doc;
-      }
-
-      return `<!DOCTYPE html>
-<html lang="ca">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${projectName}</title>
-${baseStyle}${links ? links + "\n" : ""}</head>
-<body>
-${bodyContent}
-</body>
-</html>`;
-    };
-
-    if (lang === "css") {
-      const htmlContent = wrapHtmlDoc(previewHtml || `<div class="exemple">Exemple CSS</div>`, {
-        cssFile: cssName,
-        includeBaseStyle: true,
-      });
-      files[htmlName] = { name: htmlName, path: htmlName, language: "html", content: htmlContent };
-      files[cssName] = { name: cssName, path: cssName, language: "css", content: code.trim() };
-      openTabs.push(htmlName, cssName);
-    } else if (lang === "js") {
-      const htmlContent = wrapHtmlDoc(
-        `  <h1>${projectName}</h1>\n  <p>Obre la consola del Playground a sota per veure els resultats de <code>console.log()</code>.</p>`,
-        { jsFile: jsName, includeBaseStyle: true }
-      );
-      files[htmlName] = { name: htmlName, path: htmlName, language: "html", content: htmlContent };
-      files[jsName] = { name: jsName, path: jsName, language: "javascript", content: code.trim() };
-      openTabs.push(jsName, htmlName);
-    } else {
-      const hasCss = Boolean(cssCode);
-      const htmlContent = wrapHtmlDoc(code.trim(), {
-        cssFile: hasCss ? cssName : undefined,
-      });
-      files[htmlName] = { name: htmlName, path: htmlName, language: "html", content: htmlContent };
-      openTabs.push(htmlName);
-      if (hasCss) {
-        files[cssName] = { name: cssName, path: cssName, language: "css", content: cssCode.trim() };
-        openTabs.push(cssName);
-      }
-    }
-
-    const newProject = {
-      id: projectId,
-      name: projectName,
-      files,
-      activeFile: openTabs[0],
-      openTabs,
-      folders: [],
-    };
-
-    try {
-      const STORAGE_KEY = "aula-playground-projects";
-      const ACTIVE_KEY = "aula-playground-active";
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const existing = raw ? JSON.parse(raw) : [];
-      const idx = existing.findIndex((p) => p.id === projectId);
-      const next = idx >= 0
-        ? existing.map((p) => (p.id === projectId ? newProject : p))
-        : [...existing, newProject];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      localStorage.setItem(ACTIVE_KEY, projectId);
-    } catch {}
-
-    openPlaygroundPopup("/playground");
+    openSectionInPlayground({
+      code,
+      lang,
+      title,
+      previewHtml,
+      cssCode,
+      sectionRef,
+      sectionTitle,
+    });
   }
 
   const marked = highlight(currentCode, currentLang);

@@ -1,12 +1,15 @@
-import { Check } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import CodeBlock from "./CodeBlock.jsx";
 import ExerciseCard from "./ExerciseCard.jsx";
 import AttributesExplorer from "./AttributesExplorer.jsx";
 import PositioningLab from "./PositioningLab.jsx";
 import FlexboxLab from "./FlexboxLab.jsx";
 import GridLab from "./GridLab.jsx";
+import { openChapterInPlayground } from "../../lib/playgroundExport.js";
 
 export default function ChapterBody({ chapter }) {
+  const examplesCount = (chapter.sections || []).filter((s) => Boolean(s.code)).length;
+
   return (
     <article>
       <p className="eyebrow">
@@ -20,6 +23,19 @@ export default function ChapterBody({ chapter }) {
       <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-foreground/70">
         {chapter.summary}
       </p>
+
+      {examplesCount > 0 ? (
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={() => openChapterInPlayground(chapter)}
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-medium text-foreground shadow-sm transition-all hover:border-primary/50 hover:text-primary"
+          >
+            <ExternalLink size={14} className="text-primary" />
+            <span>Obre tots els exemples del capítol al Playground ({examplesCount})</span>
+          </button>
+        </div>
+      ) : null}
 
       {chapter.goals && chapter.goals.length ? (
         <section className="mt-8 rounded-2xl border border-border bg-card p-5">

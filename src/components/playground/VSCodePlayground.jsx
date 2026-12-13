@@ -202,7 +202,7 @@ function folderOf(path) { const i = path.lastIndexOf("/"); return i === -1 ? "" 
 function basename(path) { return path.split("/").pop(); }
 
 // ─── Build virtual filesystem preview ────────────────────────
-function buildPreview(files) {
+function buildPreview(files, activeFile) {
   // Create Blob URLs for every file
   const blobMap = {};
   for (const [path, file] of Object.entries(files)) {
@@ -233,15 +233,28 @@ function buildPreview(files) {
     }
   }
 
-  const htmlKey = files["index.html"] ? "index.html" : Object.keys(files).find((k) => k.endsWith(".html"));
+  const activeFolder = activeFile ? folderOf(activeFile) : "";
+  const htmlKey =
+    (activeFile && activeFile.endsWith(".html") && files[activeFile] ? activeFile : null) ||
+    Object.keys(files).find((k) => k.endsWith(".html") && folderOf(k) === activeFolder) ||
+    (files["index.html"] ? "index.html" : null) ||
+    Object.keys(files).find((k) => k.endsWith(".html"));
   let doc = (htmlKey && files[htmlKey]?.content) || "<p>Cap fitxer HTML</p>";
+  const htmlFolder = htmlKey ? folderOf(htmlKey) : "";
 
   // Replace relative references to known file paths with their Blob URLs
   for (const [path, blobUrl] of Object.entries(blobMap)) {
-    const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    doc = doc
-      .replace(new RegExp(`(href|src)=["']${escaped}["']`, "g"), `$1="${blobUrl}"`)
-      .replace(new RegExp(`url\\(['"]?${escaped}['"]?\\)`, "g"), `url('${blobUrl}')`);
+    const candidates = [path];
+    if (htmlFolder && path.startsWith(htmlFolder)) {
+      candidates.push(path.slice(htmlFolder.length));
+    }
+    for (const refPath of candidates) {
+      if (!refPath) continue;
+      const escaped = refPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      doc = doc
+        .replace(new RegExp(`(href|src)=["']${escaped}["']`, "g"), `$1="${blobUrl}"`)
+        .replace(new RegExp(`url\\(['"]?${escaped}['"]?\\)`, "g"), `url('${blobUrl}')`);
+    }
   }
 
   // Inject navigation interceptor + console relay
@@ -625,10 +638,10 @@ export default function VSCodePlayground({ initialFiles = null }) {
   // ── Build preview
   const refresh = useCallback(() => {
     if (!project) return;
-    setPreviewDoc(buildPreview(project.files));
+    setPreviewDoc(buildPreview(project.files, activeFile));
     setIsDirty(false);
     setConsoleMessages([]);
-  }, [project]);
+  }, [project, activeFile]);
 
   useEffect(() => {
     if (autoRefresh) {
