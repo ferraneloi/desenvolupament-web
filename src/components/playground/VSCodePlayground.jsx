@@ -202,7 +202,7 @@ function folderOf(path) { const i = path.lastIndexOf("/"); return i === -1 ? "" 
 function basename(path) { return path.split("/").pop(); }
 
 // ─── Build virtual filesystem preview ────────────────────────
-function buildPreview(files, activeFile) {
+function buildPreview(files, activeFile, openTabs) {
   // Create Blob URLs for every file
   const blobMap = {};
   for (const [path, file] of Object.entries(files)) {
@@ -233,13 +233,18 @@ function buildPreview(files, activeFile) {
     }
   }
 
+  const openHtmls = (openTabs || []).filter((k) => k.endsWith(".html") && files[k]);
+  if (openHtmls.length === 0) {
+    return "";
+  }
+
   const activeFolder = activeFile ? folderOf(activeFile) : "";
   const htmlKey =
-    (activeFile && activeFile.endsWith(".html") && files[activeFile] ? activeFile : null) ||
-    Object.keys(files).find((k) => k.endsWith(".html") && folderOf(k) === activeFolder) ||
-    (files["index.html"] ? "index.html" : null) ||
-    Object.keys(files).find((k) => k.endsWith(".html"));
-  let doc = (htmlKey && files[htmlKey]?.content) || "<p>Cap fitxer HTML</p>";
+    (activeFile && activeFile.endsWith(".html") && openHtmls.includes(activeFile) ? activeFile : null) ||
+    openHtmls.find((k) => folderOf(k) === activeFolder) ||
+    (openHtmls.includes("index.html") ? "index.html" : null) ||
+    openHtmls[0];
+  let doc = files[htmlKey]?.content || "<p>Cap fitxer HTML</p>";
   const htmlFolder = htmlKey ? folderOf(htmlKey) : "";
 
   // Replace relative references to known file paths with their Blob URLs
@@ -573,11 +578,13 @@ export default function VSCodePlayground({ initialFiles = null }) {
   const debounceRef    = useRef(null);
   const folderInputRef = useRef(null);
   const mainPaneRef    = useRef(null);
+  const previewPaneRef = useRef(null);
 
   // Resizable panels
   const [sidebarWidth, setSidebarWidth]   = useState(224);
   const [editorPercent, setEditorPercent] = useState(50);
-  const [resizing, setResizing]           = useState(null); // null | "sidebar" | "split"
+  const [consoleHeight, setConsoleHeight] = useState(130);
+  const [resizing, setResizing]           = useState(null); // null | "sidebar" | "split" | "console"
 
   useEffect(() => {
     if (!resizing) return;
@@ -591,12 +598,19 @@ export default function VSCodePlayground({ initialFiles = null }) {
           const pct = ((e.clientX - rect.left) / rect.width) * 100;
           setEditorPercent(Math.min(80, Math.max(20, pct)));
         }
+      } else if (resizing === "console" && previewPaneRef.current) {
+        const rect = previewPaneRef.current.getBoundingClientRect();
+        if (rect.height > 0) {
+          const maxH = Math.max(140, rect.height - 100);
+          const next = Math.min(maxH, Math.max(60, rect.bottom - e.clientY));
+          setConsoleHeight(next);
+        }
       }
     }
     function onMouseUp() {
       setResizing(null);
     }
-    document.body.style.cursor = "col-resize";
+    document.body.style.cursor = resizing === "console" ? "row-resize" : "col-resize";
     document.body.style.userSelect = "none";
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
@@ -638,10 +652,10 @@ export default function VSCodePlayground({ initialFiles = null }) {
   // ── Build preview
   const refresh = useCallback(() => {
     if (!project) return;
-    setPreviewDoc(buildPreview(project.files, activeFile));
+    setPreviewDoc(buildPreview(project.files, activeFile, openTabs));
     setIsDirty(false);
     setConsoleMessages([]);
-  }, [project, activeFile]);
+  }, [project, activeFile, openTabs]);
 
   useEffect(() => {
     if (autoRefresh) {
@@ -1690,7 +1704,7 @@ export default function VSCodePlayground({ initialFiles = null }) {
 
           {/* Preview */}
           {viewMode !== "editor" && (
-            <div className="flex flex-1 min-w-0 flex-col overflow-hidden">
+            <div ref={previewPaneRef} className="flex flex-1 min-w-0 flex-col overflow-hidden">
               <div
                 className="flex items-center gap-2 border-b px-3 py-2 text-xs"
                 style={{ background: T.bg, borderColor: T.border, color: T.text }}
@@ -1743,10 +1757,11 @@ export default function VSCodePlayground({ initialFiles = null }) {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-hidden relative">
+              <div className="min-h-0 flex-1 overflow-hidden relative">
                 <iframe
                   ref={iframeRef}
-                  className={`h-full w-full border-0 bg-white ${resizing ? "pointer-events-none" : ""}`}
+                  scrolling="auto"
+                  className={`block h-full w-full border-0 bg-white ${resizing ? "pointer-events-none" : ""}`}
                   sandbox="allow-scripts allow-modals allow-forms allow-popups allow-same-origin"
                   srcDoc={previewDoc}
                   title="Vista prèvia del projecte"
@@ -1754,25 +1769,52 @@ export default function VSCodePlayground({ initialFiles = null }) {
               </div>
 
               {consoleMessages.length > 0 && (
-                <div
-                  className="max-h-28 overflow-y-auto border-t"
-                  style={{ background: T.bgConsole, borderColor: T.border }}
-                >
-                  <div className="flex items-center justify-between px-3 py-1">
-                    <span className="font-mono text-[10px]" style={{ color: T.textMuted }}>CONSOLA</span>
-                    <button style={{ color: T.textMuted }} onClick={() => setConsoleMessages([])}>
-                      <X size={11} />
-                    </button>
-                  </div>
-                  {consoleMessages.map((msg, i) => (
-                    <div key={i} className={`flex gap-2 px-3 py-0.5 font-mono text-[11px] ${
-                      msg.level === "error" ? "text-red-400" : msg.level === "warn" ? "text-yellow-400" : ""
-                    }`} style={msg.level === "log" ? { color: T.text } : {}}>
-                      <span style={{ color: T.textMuted }}>&gt;</span>
-                      <span>{msg.text}</span>
+                <>
+                  <div
+                    role="separator"
+                    aria-orientation="horizontal"
+                    title="Arrossega per canviar l'alçada de la consola (doble clic per restaurar)"
+                    onMouseDown={() => setResizing("console")}
+                    onDoubleClick={() => setConsoleHeight(130)}
+                    className={`h-1.5 shrink-0 cursor-row-resize transition-colors ${
+                      resizing === "console" ? "bg-primary" : "hover:bg-primary/60"
+                    }`}
+                    style={{ background: resizing === "console" ? undefined : T.border }}
+                  />
+                  <div
+                    className="flex shrink-0 flex-col overflow-hidden"
+                    style={{ height: `${consoleHeight}px`, background: T.bgConsole }}
+                  >
+                    <div
+                      className="flex shrink-0 items-center justify-between border-b px-3 py-1"
+                      style={{ borderColor: T.border }}
+                    >
+                      <span className="font-mono text-[10px]" style={{ color: T.textMuted }}>
+                        CONSOLA ({consoleMessages.length})
+                      </span>
+                      <button
+                        style={{ color: T.textMuted }}
+                        onClick={() => setConsoleMessages([])}
+                        title="Neteja la consola"
+                      >
+                        <X size={11} />
+                      </button>
                     </div>
-                  ))}
-                </div>
+                    <div
+                      className="min-h-0 flex-1 overflow-y-auto py-1"
+                      style={{ scrollbarWidth: "thin", scrollbarColor: `${T.textMuted} ${T.bgConsole}` }}
+                    >
+                      {consoleMessages.map((msg, i) => (
+                        <div key={i} className={`flex gap-2 px-3 py-0.5 font-mono text-[11px] break-words ${
+                          msg.level === "error" ? "text-red-400" : msg.level === "warn" ? "text-yellow-400" : ""
+                        }`} style={msg.level === "log" ? { color: T.text } : {}}>
+                          <span className="shrink-0" style={{ color: T.textMuted }}>&gt;</span>
+                          <span className="min-w-0 whitespace-pre-wrap">{msg.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
               )}
             </div>
           )}

@@ -59,6 +59,59 @@ ${bodyContent}
 </html>`;
 }
 
+function splitCssDeclarations(body) {
+  const decls = [];
+  let cur = "";
+  let quote = null;
+  let parens = 0;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (quote) {
+      cur += ch;
+      if (ch === quote && body[i - 1] !== "\\") quote = null;
+    } else if (ch === "'" || ch === '"') {
+      quote = ch;
+      cur += ch;
+    } else if (ch === "(") {
+      parens++;
+      cur += ch;
+    } else if (ch === ")") {
+      parens = Math.max(0, parens - 1);
+      cur += ch;
+    } else if (ch === ";" && parens === 0) {
+      const trimmed = cur.trim();
+      if (trimmed) decls.push(trimmed + ";");
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  const rest = cur.trim();
+  if (rest) decls.push(rest.endsWith(";") ? rest : rest + ";");
+  return decls;
+}
+
+function formatCssForPlayground(css) {
+  return (css || "")
+    .trim()
+    .split("\n")
+    .map((line) => {
+      const match = line.match(/^(\s*)([^{}/]+?)\s*\{([^{}]+)\}\s*(\/\*.*\*\/)?\s*$/);
+      if (!match) return line;
+      const [, indent, selector, body, trailingComment] = match;
+      if (selector.trim().startsWith("/*")) return line;
+      const decls = splitCssDeclarations(body);
+      if (decls.length <= 1 && !body.includes(";")) return line;
+      if (decls.length === 0) return line;
+      const innerIndent = indent + "  ";
+      const commentSuffix = trailingComment ? ` ${trailingComment}` : "";
+      return `${indent}${selector.trim()} {${commentSuffix}\n${decls
+        .map((d) => `${innerIndent}${d}`)
+        .join("\n")}\n${indent}}`;
+    })
+    .join("\n");
+}
+
 export function buildExampleFiles({
   code,
   lang = "html",
@@ -84,7 +137,7 @@ export function buildExampleFiles({
     const htmlPath = `${prefix}${htmlName}`;
     const cssPath = `${prefix}${cssName}`;
     files[htmlPath] = { name: htmlName, path: htmlPath, language: "html", content: htmlContent };
-    files[cssPath] = { name: cssName, path: cssPath, language: "css", content: (code || "").trim() };
+    files[cssPath] = { name: cssName, path: cssPath, language: "css", content: formatCssForPlayground(code) };
     tabs.push(htmlPath, cssPath);
   } else if (lang === "js") {
     const htmlContent = wrapHtmlDoc(
@@ -107,7 +160,7 @@ export function buildExampleFiles({
     tabs.push(htmlPath);
     if (hasCss) {
       const cssPath = `${prefix}${cssName}`;
-      files[cssPath] = { name: cssName, path: cssPath, language: "css", content: cssCode.trim() };
+      files[cssPath] = { name: cssName, path: cssPath, language: "css", content: formatCssForPlayground(cssCode) };
       tabs.push(cssPath);
     }
   }
