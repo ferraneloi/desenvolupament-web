@@ -2,9 +2,9 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Editor from "@monaco-editor/react";
 import {
   Play, RotateCcw, Download, Plus, Trash2, FileText, FileCode,
-  FileCog, FolderOpen, ChevronRight, ChevronDown, Maximize2, Minimize2,
-  RefreshCw, X, PanelLeftClose, PanelLeftOpen, Moon, Sun, Folder,
-  FolderPlus, Upload, Code, Columns2, Eye, Image as ImageIcon, Music,
+  ChevronRight, ChevronDown, Maximize2, Minimize2,
+  RefreshCw, X, PanelLeftClose, PanelLeftOpen, Moon, Sun,
+  FolderPlus, Upload, Code, Columns2, Eye, Music,
   Palette, CopyX, FolderX
 } from "lucide-react";
 import JSZip from "jszip";
@@ -142,19 +142,143 @@ const DEFAULT_PROJECT = {
 };
 
 // ─── Helpers ──────────────────────────────────────────────────
+// Icones pròpies per a l'explorador de fitxers (SVG de 16×16).
+// Cada tipus té una forma i un color reconeixibles d'un cop d'ull.
+const ICON_FONT = "ui-sans-serif, system-ui, sans-serif";
+
+function IconSvg({ children, title }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" className="shrink-0" aria-hidden="true" focusable="false">
+      {title ? <title>{title}</title> : null}
+      {children}
+    </svg>
+  );
+}
+
+// Full de paper amb la cantonada doblegada i una etiqueta de color a sota
+function DocIcon({ color, label, labelColor = "#fff", textSize = 5 }) {
+  return (
+    <IconSvg>
+      <path d="M3.5 1.5h6l3 3v10h-9z" fill="#e8edf2" stroke="#9aa6b2" strokeWidth="0.8" strokeLinejoin="round" />
+      <path d="M9.5 1.5v3h3" fill="#cfd7df" stroke="#9aa6b2" strokeWidth="0.8" strokeLinejoin="round" />
+      <rect x="1" y="8.5" width="12" height="6.5" rx="1.6" fill={color} />
+      <text x="7" y="13.4" textAnchor="middle" fontSize={textSize} fontWeight="800" fill={labelColor} fontFamily={ICON_FONT}>{label}</text>
+    </IconSvg>
+  );
+}
+
+const FILE_ICONS = {
+  html: () => (
+    <IconSvg>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#e8692c" />
+      <path d="M6 5 3.5 8 6 11M10 5l2.5 3-2.5 3" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </IconSvg>
+  ),
+  css: () => (
+    <IconSvg>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#3b82f6" />
+      <path d="M6.6 4 5.6 12M10.4 4l-1 8M4.2 6.6h7.8M3.8 9.4h7.8" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
+    </IconSvg>
+  ),
+  js: () => (
+    <IconSvg>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#f0c419" />
+      <text x="8.2" y="12.2" textAnchor="middle" fontSize="7" fontWeight="800" fill="#2b2b2b" fontFamily={ICON_FONT}>JS</text>
+    </IconSvg>
+  ),
+  json: () => (
+    <IconSvg>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#2f9e6f" />
+      <path d="M6 3.8c-1.3 0-1.4.7-1.4 1.6v1c0 .8-.4 1.3-1.2 1.6.8.3 1.2.8 1.2 1.6v1c0 .9.1 1.6 1.4 1.6M10 3.8c1.3 0 1.4.7 1.4 1.6v1c0 .8.4 1.3 1.2 1.6-.8.3-1.2.8-1.2 1.6v1c0 .9-.1 1.6-1.4 1.6" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
+    </IconSvg>
+  ),
+  image: () => (
+    <IconSvg>
+      <rect x="1" y="2" width="14" height="12" rx="2.5" fill="#14b8a6" />
+      <circle cx="5.2" cy="5.8" r="1.5" fill="#fef3c7" />
+      <path d="M1.8 12.6 6 8.4l2.6 2.6 2-2 3.6 3.6" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" />
+    </IconSvg>
+  ),
+  svg: () => (
+    <IconSvg>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#f59e0b" />
+      <circle cx="4.5" cy="11.5" r="1.4" fill="#fff" />
+      <circle cx="11.5" cy="4.5" r="1.4" fill="#fff" />
+      <path d="M4.5 11.5C5 7 8 5 11.5 4.5" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
+    </IconSvg>
+  ),
+  audio: () => (
+    <IconSvg>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#8b5cf6" />
+      <path d="M6.5 11V4.6l5-1.2V10" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinejoin="round" />
+      <circle cx="5.2" cy="11.2" r="1.5" fill="#fff" />
+      <circle cx="10.2" cy="10.2" r="1.5" fill="#fff" />
+    </IconSvg>
+  ),
+  video: () => (
+    <IconSvg>
+      <rect x="1" y="2.5" width="14" height="11" rx="2.5" fill="#ec4899" />
+      <path d="M6.5 5.5v5l4.2-2.5z" fill="#fff" />
+    </IconSvg>
+  ),
+  font: () => <DocIcon color="#dc2626" label="Aa" textSize={5.2} />,
+  md: () => <DocIcon color="#475569" label="MD" />,
+  txt: () => <DocIcon color="#64748b" label="TXT" textSize={4.2} />,
+  pdf: () => <DocIcon color="#dc2626" label="PDF" textSize={4.2} />,
+  other: () => (
+    <IconSvg>
+      <path d="M3.5 1.5h6l3 3v10h-9z" fill="#e8edf2" stroke="#9aa6b2" strokeWidth="0.8" strokeLinejoin="round" />
+      <path d="M9.5 1.5v3h3" fill="#cfd7df" stroke="#9aa6b2" strokeWidth="0.8" strokeLinejoin="round" />
+      <path d="M5.5 8h5M5.5 10h5M5.5 12h3" stroke="#9aa6b2" strokeWidth="0.9" strokeLinecap="round" />
+    </IconSvg>
+  ),
+};
+
+function fileKind(name) {
+  const ext = name.toLowerCase().split(".").pop();
+  if (ext === "html" || ext === "htm") return "html";
+  if (ext === "css") return "css";
+  if (["js", "mjs", "cjs", "jsx", "ts", "tsx"].includes(ext)) return "js";
+  if (ext === "json") return "json";
+  if (ext === "svg") return "svg";
+  if (["png", "jpg", "jpeg", "gif", "webp", "ico", "bmp", "avif"].includes(ext)) return "image";
+  if (["mp3", "wav", "ogg", "m4a", "aac", "flac"].includes(ext)) return "audio";
+  if (["mp4", "webm", "mov", "m4v"].includes(ext)) return "video";
+  if (["woff", "woff2", "ttf", "otf"].includes(ext)) return "font";
+  if (ext === "md") return "md";
+  if (ext === "txt") return "txt";
+  if (ext === "pdf") return "pdf";
+  return "other";
+}
+
 function getFileIcon(name) {
-  const lower = name.toLowerCase();
-  if (lower.endsWith(".html")) return <FileText size={14} className="text-orange-400 shrink-0" />;
-  if (lower.endsWith(".css"))  return <FileCog size={14}  className="text-blue-400 shrink-0" />;
-  if (lower.endsWith(".js"))   return <FileCode size={14} className="text-yellow-400 shrink-0" />;
-  if (lower.endsWith(".json")) return <FileCode size={14} className="text-green-400 shrink-0" />;
-  if (/\.(png|jpg|jpeg|gif|webp|svg|ico|bmp|avif)$/i.test(lower)) {
-    return <ImageIcon size={14} className="text-emerald-400 shrink-0" />;
-  }
-  if (/\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(lower)) {
-    return <Music size={14} className="text-purple-400 shrink-0" />;
-  }
-  return <FileText size={14} className="text-gray-400 shrink-0" />;
+  const Icon = FILE_ICONS[fileKind(name)];
+  return <Icon />;
+}
+
+// Carpetes: el color depèn del nom, perquè es reconeguin a l'instant
+const FOLDER_COLORS = [
+  [/^(css|styles?|estils)$/i, "#3b82f6"],
+  [/^(js|scripts?|src|lib)$/i, "#eab308"],
+  [/^(img|imgs|images?|imatges|fotos|assets)$/i, "#14b8a6"],
+  [/^(audio|so|sons|music|musica|video|videos)$/i, "#8b5cf6"],
+  [/^(fonts?|tipografies)$/i, "#dc2626"],
+  [/^(pages|pagines|components)$/i, "#e8692c"],
+];
+
+function FolderIcon({ name = "", open = false }) {
+  const base = (FOLDER_COLORS.find(([re]) => re.test(name)) || [null, "#d6a23b"])[1];
+  return open ? (
+    <IconSvg>
+      <path d="M1.5 4a1 1 0 0 1 1-1h3.6l1.4 1.5h5.9a1 1 0 0 1 1 1V7H4.2z" fill={base} opacity="0.75" />
+      <path d="M2.2 7h12.6l-1.6 6.2a1 1 0 0 1-1 .8H2.6a1 1 0 0 1-1-1.2z" fill={base} />
+    </IconSvg>
+  ) : (
+    <IconSvg>
+      <path d="M1.5 4a1 1 0 0 1 1-1h3.6l1.4 1.5h5.9a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1h-10.9a1 1 0 0 1-1-1z" fill={base} />
+      <path d="M1.5 6.2h13" stroke="#000" strokeOpacity="0.12" strokeWidth="0.8" />
+    </IconSvg>
+  );
 }
 
 function getLanguage(filename) {
@@ -410,9 +534,7 @@ function FileTreeNode({
               {isOpen
                 ? <ChevronDown size={11}  style={{ color: T.textMuted }} className="shrink-0" />
                 : <ChevronRight size={11} style={{ color: T.textMuted }} className="shrink-0" />}
-              {isOpen
-                ? <FolderOpen size={13} className="text-yellow-300 shrink-0" />
-                : <Folder     size={13} className="text-yellow-300 shrink-0" />}
+              <FolderIcon name={folderName} open={isOpen} />
               <span className="flex-1 font-mono text-xs truncate">{folderName}</span>
               <div className="hidden gap-0.5 group-hover:flex">
                 <button
@@ -1531,7 +1653,7 @@ export default function VSCodePlayground({ initialFiles = null }) {
             {showNewItem && (
               <div className="mx-2 mb-1 flex gap-1 items-center">
                 {newItemType === "folder"
-                  ? <Folder size={13} className="text-yellow-300 shrink-0" />
+                  ? <FolderIcon name={newItemName} />
                   : getFileIcon(newItemName || "fitxer")}
                 <input
                   autoFocus
