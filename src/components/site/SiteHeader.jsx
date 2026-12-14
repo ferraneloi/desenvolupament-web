@@ -80,7 +80,6 @@ export default function SiteHeader({ courses = [], totalChapters = 0 }) {
           >
             Playground
           </a>
-          <a href="/#enllacos" className={base}>Enllaços</a>
         </nav>
 
         {/* Progress badge */}
@@ -138,9 +137,6 @@ export default function SiteHeader({ courses = [], totalChapters = 0 }) {
               }}
             >
               Playground
-            </a>
-            <a href="/#enllacos" className={base} onClick={() => setMobileOpen(false)}>
-              Enllaços
             </a>
           </nav>
           <div className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
