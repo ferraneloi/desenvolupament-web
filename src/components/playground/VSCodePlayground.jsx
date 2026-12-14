@@ -5,7 +5,7 @@ import {
   FileCog, FolderOpen, ChevronRight, ChevronDown, Maximize2, Minimize2,
   RefreshCw, X, PanelLeftClose, PanelLeftOpen, Moon, Sun, Folder,
   FolderPlus, Upload, Code, Columns2, Eye, Image as ImageIcon, Music,
-  Palette
+  Palette, CopyX, FolderX
 } from "lucide-react";
 import JSZip from "jszip";
 
@@ -561,6 +561,8 @@ export default function VSCodePlayground({ initialFiles = null }) {
   const [newItemName, setNewItemName]     = useState("");
   const [newItemType, setNewItemType]     = useState("file");
   const [showNewItem, setShowNewItem]     = useState(false);
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const [clearAllProjects, setClearAllProjects] = useState(false);
 
   // Rename
   const [renaming, setRenaming]           = useState(null);
@@ -753,6 +755,40 @@ export default function VSCodePlayground({ initialFiles = null }) {
         return { ...p, openTabs: nextTabs, activeFile: nextActive };
       })
     );
+  }
+
+  function closeAllTabs() {
+    setProjects((prev) =>
+      prev.map((p) =>
+        p.id === activeProjectId ? { ...p, openTabs: [], activeFile: null } : p
+      )
+    );
+  }
+
+  // Buida l'explorador: treu tots els fitxers i carpetes del projecte actiu.
+  // Amb `alsoProjects`, a més esborra tots els projectes del desplegable
+  // i en deixa només un de buit.
+  function clearProject(alsoProjects = false) {
+    if (alsoProjects) {
+      setProjects([
+        { ...DEFAULT_PROJECT, files: {}, folders: [], openTabs: [], activeFile: null },
+      ]);
+      setActiveProjectId(DEFAULT_PROJECT.id);
+      setProjectMenuOpen(false);
+    } else {
+      setProjects((prev) =>
+        prev.map((p) =>
+          p.id === activeProjectId
+            ? { ...p, files: {}, folders: [], openTabs: [], activeFile: null }
+            : p
+        )
+      );
+    }
+    setClearAllProjects(false);
+    setCollapsed({});
+    setShowNewItem(false);
+    setRenaming(null);
+    setConfirmClearAll(false);
   }
 
   function openAddItem(type, folderPrefix = "") {
@@ -1417,8 +1453,79 @@ export default function VSCodePlayground({ initialFiles = null }) {
                 >
                   <FolderPlus size={13} />
                 </button>
+                {(Object.keys(files).length > 0 || folders.length > 0 || projects.length > 1) && (
+                  <button
+                    type="button"
+                    className="flex items-center gap-1 rounded px-1 py-0.5 text-[10px] transition-colors"
+                    style={{ color: T.textMuted }}
+                    onMouseEnter={e => { e.currentTarget.style.background = T.hover; e.currentTarget.style.color = T.text; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = T.textMuted; }}
+                    onClick={() => setConfirmClearAll(true)}
+                    title="Tanca-ho tot: treu tots els fitxers i carpetes de l'explorador"
+                    aria-label="Tanca-ho tot"
+                  >
+                    <FolderX size={13} />
+                    <span className="whitespace-nowrap">Tanca-ho tot</span>
+                  </button>
+                )}
               </div>
             </div>
+
+            {/* Confirmació de "Tanca-ho tot" */}
+            {confirmClearAll && (
+              <div
+                role="alertdialog"
+                aria-label="Confirma Tanca-ho tot"
+                className="mx-2 mb-2 rounded border p-2 text-[11px] leading-snug"
+                style={{ borderColor: T.border, background: T.bgInput, color: T.text }}
+              >
+                <p>
+                  {clearAllProjects ? (
+                    <>S'esborraran <strong>tots els projectes</strong> del desplegable, amb tots els seus fitxers i carpetes. Només en quedarà un de buit.</>
+                  ) : (
+                    <>S'esborraran <strong>tots els fitxers i carpetes</strong> d'aquest projecte.</>
+                  )}{" "}
+                  Si els vols conservar, descarrega'ls abans en ZIP.
+                </p>
+                {projects.length > 1 && (
+                  <label className="mt-2 flex cursor-pointer items-start gap-1.5">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={clearAllProjects}
+                      onChange={(e) => setClearAllProjects(e.target.checked)}
+                    />
+                    <span>Esborra també tots els projectes del desplegable ({projects.length})</span>
+                  </label>
+                )}
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    autoFocus
+                    className="rounded bg-red-600 px-2 py-0.5 font-medium text-white hover:bg-red-500"
+                    onClick={() => clearProject(clearAllProjects && projects.length > 1)}
+                  >
+                    {clearAllProjects && projects.length > 1 ? "Esborra-ho tot" : "Tanca-ho tot"}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded px-2 py-0.5"
+                    style={{ color: T.text }}
+                    onClick={downloadZip}
+                  >
+                    Descarrega ZIP
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded px-2 py-0.5"
+                    style={{ color: T.textMuted }}
+                    onClick={() => { setConfirmClearAll(false); setClearAllProjects(false); }}
+                  >
+                    Cancel·la
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* New item input */}
             {showNewItem && (
@@ -1484,6 +1591,12 @@ export default function VSCodePlayground({ initialFiles = null }) {
                 onDrop={handleDrop}
                 th={T}
               />
+              {Object.keys(files).length === 0 && folders.length === 0 && (
+                <p className="px-3 py-2 text-[11px] leading-snug" style={{ color: T.textMuted }}>
+                  L'explorador és buit. Crea un fitxer amb <strong>+</strong>, una carpeta, o
+                  arrossega-hi fitxers des de l'ordinador.
+                </p>
+              )}
               {/* Root drop zone (move to root) */}
               <div
                 className={`mt-1 mx-2 h-7 rounded text-[11px] font-mono flex items-center justify-center transition-colors border border-dashed ${
@@ -1577,8 +1690,23 @@ export default function VSCodePlayground({ initialFiles = null }) {
                     );
                   })}
                 </div>
-                {/* Editor actions: Maximitzar / Restaurar / Obrir preview */}
+                {/* Editor actions: Tancar-ho tot / Maximitzar / Restaurar / Obrir preview */}
                 <div className="flex items-center gap-1 px-2 shrink-0">
+                  {openTabs.length > 0 && (
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 rounded px-2 py-0.5 text-xs transition-colors"
+                      style={{ color: T.textMuted }}
+                      onMouseEnter={e => { e.currentTarget.style.background = T.hover; e.currentTarget.style.color = T.text; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = T.textMuted; }}
+                      onClick={closeAllTabs}
+                      title="Tanca tots els fitxers oberts"
+                      aria-label="Tanca tots els fitxers oberts"
+                    >
+                      <CopyX size={13} />
+                      <span className="text-[11px] whitespace-nowrap">Tanca pestanyes</span>
+                    </button>
+                  )}
                   {viewMode === "editor" && (
                     <button
                       className="flex items-center gap-1 rounded px-2 py-0.5 text-xs transition-colors"
@@ -1672,7 +1800,7 @@ export default function VSCodePlayground({ initialFiles = null }) {
                       onChange={(value) => updateFile(activeFile, value ?? "")}
                       options={{
                         fontSize: 13, lineHeight: 1.65,
-                        fontFamily: "'JetBrains Mono', 'Cascadia Code', Consolas, monospace",
+                        fontFamily: "'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace",
                         minimap: { enabled: false },
                         scrollBeyondLastLine: false,
                         wordWrap: "on", tabSize: 2,
@@ -1758,9 +1886,15 @@ export default function VSCodePlayground({ initialFiles = null }) {
               </div>
 
               <div className="min-h-0 flex-1 overflow-hidden relative">
+                {/*
+                  `allow-same-origin` és necessari: els exercicis de JavaScript fan servir
+                  localStorage i els fitxers del projecte es carreguen com a URL blob:.
+                  Contrapartida: el codi de la vista prèvia té accés al localStorage del
+                  lloc. Per aïllar-lo del tot caldria servir la vista prèvia des d'un
+                  altre domini (p. ex. un subdomini dedicat).
+                */}
                 <iframe
                   ref={iframeRef}
-                  scrolling="auto"
                   className={`block h-full w-full border-0 bg-white ${resizing ? "pointer-events-none" : ""}`}
                   sandbox="allow-scripts allow-modals allow-forms allow-popups allow-same-origin"
                   srcDoc={previewDoc}

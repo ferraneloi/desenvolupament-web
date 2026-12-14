@@ -5,7 +5,7 @@ import { cursosAmbExercicis, getTotalExercises } from '../lib/exercicis.js';
 const totalExercicis = getTotalExercises();
 
 // Colors per a cada curs
-const colorClasses = {
+const colorClasses: Record<string, { badge: string; border: string; heading: string }> = {
   orange: {
     badge: 'bg-orange-500/10 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300',
     border: 'border-orange-200 dark:border-orange-800',

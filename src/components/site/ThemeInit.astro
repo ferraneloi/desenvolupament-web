@@ -1,0 +1,16 @@
+---
+// S'executa abans de pintar per evitar el parpelleig entre temes.
+// Si l'usuari no ha triat cap tema, es fa servir el del sistema operatiu.
+---
+<script is:inline>
+  (function () {
+    var theme = null;
+    try {
+      theme = localStorage.getItem('aula-theme');
+    } catch (e) {}
+    if (!theme) {
+      theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (theme === 'dark') document.documentElement.classList.add('dark');
+  })();
+</script>

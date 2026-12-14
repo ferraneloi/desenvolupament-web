@@ -46,7 +46,7 @@ export default function CourseCard({ course }) {
           </div>
         )}
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>{course.total} capítols · {course.parts.length} blocs</span>
+          <span>{course.total} capítols · {course.partsCount} blocs</span>
           {done.length > 0 ? (
             <span className="text-primary">{done.length} fets</span>
           ) : (

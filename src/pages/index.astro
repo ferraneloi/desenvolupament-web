@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { courses, totalChapters } from '../lib/tutorial.js';
+import { courses, totalChapters, toCourseSummary } from '../lib/tutorial.js';
 import CourseCard from '../components/site/CourseCard.jsx';
 
 const totalParts = courses.reduce((sum, course) => sum + course.parts.length, 0);
@@ -70,7 +70,7 @@ const totalParts = courses.reduce((sum, course) => sum + course.parts.length, 0)
 
       <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {courses.map((course) => (
-          <CourseCard course={course} client:load />
+          <CourseCard course={toCourseSummary(course)} client:idle />
         ))}
       </div>
 

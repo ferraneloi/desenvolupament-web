@@ -1,7 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import { courses, getCourse } from '../../lib/tutorial.js';
-import { ChevronRight, BookOpen } from 'lucide-react';
 
 export function getStaticPaths() {
   return courses.map((course) => ({
@@ -10,13 +9,10 @@ export function getStaticPaths() {
 }
 
 const { course: courseSlug } = Astro.params;
-const course = getCourse(courseSlug);
+// getStaticPaths només genera cursos existents.
+const course = getCourse(courseSlug)!;
 
-if (!course) {
-  return Astro.redirect('/404');
-}
-
-const gfgUrls = {
+const gfgUrls: Record<string, string> = {
   html: 'https://www.geeksforgeeks.org/html/html-tutorial/',
   css: 'https://www.geeksforgeeks.org/css/css-tutorial/',
   javascript: 'https://www.geeksforgeeks.org/javascript/javascript-tutorial/',

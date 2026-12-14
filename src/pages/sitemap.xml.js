@@ -5,6 +5,7 @@ export async function GET({ site }) {
 
   const pages = [
     { url: '/', priority: '1.0', changefreq: 'weekly' },
+    { url: '/exercicis', priority: '0.8', changefreq: 'weekly' },
     { url: '/playground', priority: '0.8', changefreq: 'monthly' },
   ];
 

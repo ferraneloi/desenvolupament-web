@@ -12,7 +12,7 @@ function highlightTag(raw) {
   const [, closing, name, rest, selfClose] = match;
   const attrs = escapeHtml(rest).replace(
     /([a-zA-Z-]+)(=)("[^"]*"|'[^']*')?/g,
-    (whole, attr, eq, value) =>
+    (_whole, attr, eq, value) =>
       `<span class="tk-attr">${attr}</span>${eq}${value ? `<span class="tk-str">${value}</span>` : ""}`,
   );
 

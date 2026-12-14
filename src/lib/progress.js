@@ -1,7 +1,11 @@
+import { useEffect, useState } from "react";
+
 const STORAGE_KEY = "aula-progress";
 const LEGACY_KEY = "aula-html-progress";
 const CHANGE_EVENT = "aula-progress-change";
-const COURSE_SLUGS = ["html", "css", "javascript"];
+
+// Ha de coincidir amb els `slug` de `tutorial.js`.
+const COURSE_SLUGS = ["html", "css", "javascript", "practica"];
 
 function emptyState() {
   return COURSE_SLUGS.reduce((acc, slug) => {
@@ -26,12 +30,14 @@ export function readStored() {
       });
       return state;
     }
+
     const legacy = window.localStorage.getItem(LEGACY_KEY);
     if (legacy) {
       const state = emptyState();
       state.html = sanitize(JSON.parse(legacy));
       return state;
     }
+
     return emptyState();
   } catch {
     return emptyState();
@@ -46,8 +52,6 @@ function writeStored(state) {
     /* emmagatzematge no disponible */
   }
 }
-
-import { useEffect, useState } from "react";
 
 function useAllProgress() {
   const [progress, setProgress] = useState(emptyState);
@@ -75,8 +79,6 @@ export function useTotalProgress() {
   const all = useAllProgress();
   return COURSE_SLUGS.reduce((sum, slug) => sum + (all[slug]?.length || 0), 0);
 }
-
-export const totalChaptersCount = COURSE_SLUGS;
 
 export function toggleChapter(course, slug) {
   const state = readStored();

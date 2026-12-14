@@ -2,6 +2,9 @@ import { useProgress } from "../../lib/progress.js";
 import { useState } from "react";
 import { ChevronDown, ChevronRight, CheckCircle2, Circle } from "lucide-react";
 
+/**
+ * @param {{ course: ReturnType<typeof import("../../lib/tutorial.js").toCourseNav>, activeSlug: string }} props
+ */
 export default function ChapterSidebar({ course, activeSlug }) {
   const done = useProgress(course.slug);
   const [collapsed, setCollapsed] = useState({});
@@ -21,13 +24,14 @@ export default function ChapterSidebar({ course, activeSlug }) {
             ← {course.name}
           </a>
         </div>
-        <nav className="space-y-4">
+        <nav className="space-y-4" aria-label={`Capítols de ${course.name}`}>
           {course.parts.map((part) => (
             <div key={part.index}>
               <button
                 type="button"
                 className="side-part flex w-full items-center justify-between gap-1 hover:text-foreground"
                 onClick={() => togglePart(part.index)}
+                aria-expanded={!collapsed[part.index]}
               >
                 <span>{part.title}</span>
                 {collapsed[part.index] ? <ChevronRight size={11} /> : <ChevronDown size={11} />}
@@ -45,6 +49,7 @@ export default function ChapterSidebar({ course, activeSlug }) {
                         href={`/${course.slug}/capitol/${chapter.slug}`}
                         className="side-link"
                         data-active={isActive ? "true" : undefined}
+                        aria-current={isActive ? "page" : undefined}
                       >
                         <span className="side-num">{chapter.number}.</span>
                         <span className="flex-1">{chapter.title}</span>

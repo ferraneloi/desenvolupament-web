@@ -1,10 +1,48 @@
-import { courses, totalChapters } from "../../lib/tutorial.js";
 import { useTotalProgress } from "../../lib/progress.js";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { openPlaygroundPopup } from "../../lib/openPlayground.js";
 
-export default function SiteHeader() {
+const THEME_KEY = "aula-theme";
+
+function ThemeToggle() {
+  // Es llegeix després de muntar per no trencar la hidratació:
+  // el servidor no sap quin tema té l'usuari.
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  function toggle() {
+    const next = !dark;
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem(THEME_KEY, next ? "dark" : "light");
+    } catch {
+      /* emmagatzematge no disponible */
+    }
+    setDark(next);
+  }
+
+  const label = dark ? "Activa el mode clar" : "Activa el mode fosc";
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="rounded-lg p-2 text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground"
+      aria-label={label}
+      title={label}
+    >
+      {dark ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
+  );
+}
+
+/**
+ * @param {{ courses: { slug: string, label: string }[], totalChapters: number }} props
+ */
+export default function SiteHeader({ courses = [], totalChapters = 0 }) {
   const done = useTotalProgress();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -22,7 +60,7 @@ export default function SiteHeader() {
         </a>
 
         {/* Desktop nav */}
-        <nav className="ml-auto hidden items-center gap-1 sm:flex">
+        <nav className="ml-auto hidden items-center gap-1 sm:flex" aria-label="Navegació principal">
           <a href="/" className={base}>Inici</a>
           {courses.map((course) => (
             <a key={course.slug} href={`/${course.slug}`} className={base}>
@@ -53,12 +91,18 @@ export default function SiteHeader() {
           capítols fets
         </span>
 
+        <div className="ml-auto flex items-center gap-1 sm:ml-0">
+          <ThemeToggle />
+        </div>
+
         {/* Mobile menu toggle */}
         <button
           type="button"
-          className="ml-auto rounded-lg p-2 text-foreground/70 hover:bg-secondary sm:hidden"
+          className="rounded-lg p-2 text-foreground/70 hover:bg-secondary sm:hidden"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label="Menú"
+          aria-expanded={mobileOpen}
+          aria-controls="menu-mobil"
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -66,8 +110,8 @@ export default function SiteHeader() {
 
       {/* Mobile nav */}
       {mobileOpen && (
-        <div className="border-t border-border bg-background px-4 py-3 sm:hidden">
-          <nav className="flex flex-col gap-1">
+        <div id="menu-mobil" className="border-t border-border bg-background px-4 py-3 sm:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Navegació principal">
             <a href="/" className={base} onClick={() => setMobileOpen(false)}>Inici</a>
             {courses.map((course) => (
               <a

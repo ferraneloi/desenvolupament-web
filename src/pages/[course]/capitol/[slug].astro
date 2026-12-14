@@ -1,6 +1,13 @@
 ---
 import MainLayout from '../../../layouts/MainLayout.astro';
-import { courses, getCourse, getChapter, getNeighbours } from '../../../lib/tutorial.js';
+import {
+  courses,
+  getCourse,
+  getChapter,
+  getNeighbours,
+  toChapterLink,
+  toCourseNav,
+} from '../../../lib/tutorial.js';
 import ChapterBody from '../../../components/tutorial/ChapterBody.jsx';
 import ChapterFooter from '../../../components/tutorial/ChapterFooter.jsx';
 import ChapterSidebar from '../../../components/site/ChapterSidebar.jsx';
@@ -18,12 +25,9 @@ export function getStaticPaths() {
 }
 
 const { course: courseSlug, slug } = Astro.params;
-const course = getCourse(courseSlug);
-const chapter = course ? getChapter(courseSlug, slug) : null;
-
-if (!course || !chapter) {
-  return Astro.redirect('/404');
-}
+// getStaticPaths només genera combinacions vàlides, així que sempre existeixen.
+const course = getCourse(courseSlug)!;
+const chapter = getChapter(courseSlug, slug)!;
 
 const { prev, next } = getNeighbours(courseSlug, slug);
 
@@ -34,7 +38,7 @@ const pageDesc = chapter.summary || `Tutorial interactiu de ${course.label}.`;
 <MainLayout title={pageTitle} description={pageDesc}>
   <div class="mx-auto flex max-w-6xl gap-10 px-4 py-10 sm:px-6">
     <!-- Sidebar (React Island for progress) -->
-    <ChapterSidebar course={course} activeSlug={slug} client:load />
+    <ChapterSidebar course={toCourseNav(course)} activeSlug={slug} client:media="(min-width: 1024px)" />
 
     <!-- Main content -->
     <div class="min-w-0 flex-1 lg:max-w-[760px]">
@@ -51,7 +55,13 @@ const pageDesc = chapter.summary || `Tutorial interactiu de ${course.label}.`;
       <ChapterBody chapter={chapter} client:load />
 
       <!-- Chapter footer with progress toggle (React Island) -->
-      <ChapterFooter course={course} chapter={chapter} prev={prev} next={next} client:load />
+      <ChapterFooter
+        courseSlug={course.slug}
+        chapterSlug={chapter.slug}
+        prev={toChapterLink(prev)}
+        next={toChapterLink(next)}
+        client:visible
+      />
     </div>
   </div>
 </MainLayout>

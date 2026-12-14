@@ -1,6 +1,11 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import SiteHeader from '../components/site/SiteHeader';
+import ThemeInit from '../components/site/ThemeInit.astro';
+import { navCourses, totalChapters } from '../lib/tutorial.js';
 
 interface Props {
   title?: string;
@@ -31,10 +36,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://desenvol
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Desenvolupament Web" />
+    <meta property="og:locale" content="ca_ES" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, canonicalURL)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,17 +51,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://desenvol
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, canonicalURL)} />
 
-    <!-- Theme init (avoid flash) -->
-    <script is:inline>
-      (function () {
-        const theme = localStorage.getItem('aula-theme') || 'light';
-        if (theme === 'dark') document.documentElement.classList.add('dark');
-      })();
-    </script>
+    <ThemeInit />
   </head>
   <body data-react-root>
-    <SiteHeader client:load />
-    <main>
+    <a href="#contingut" class="skip-link">Salta al contingut</a>
+    <SiteHeader courses={navCourses} totalChapters={totalChapters} client:load />
+    <main id="contingut" tabindex="-1">
       <slot />
     </main>
     <footer class="mt-16 border-t border-border py-8 text-center text-sm text-muted-foreground flex flex-col items-center gap-3">
