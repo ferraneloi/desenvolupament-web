@@ -97,12 +97,12 @@ export default {
 <iframe src="https://example.com" title="Pàgina externa" width="100%" height="240"></iframe>
 
 <!-- Recurs incrustat -->
-<embed src="document.pdf" type="application/pdf" width="100%" height="400">
+<embed src="docs/document.pdf" type="application/pdf" width="100%" height="400">
 
 <!-- Amb contingut alternatiu -->
-<object data="document.pdf" type="application/pdf" width="100%" height="400">
+<object data="docs/document.pdf" type="application/pdf" width="100%" height="400">
   <p>El teu navegador no pot mostrar el PDF.
-     <a href="document.pdf">Descarrega'l aquí</a>.</p>
+     <a href="docs/document.pdf">Descarrega'l aquí</a>.</p>
 </object>`,
         },
         {
@@ -112,9 +112,9 @@ export default {
             <p>Per als SVG, la millor opció és incrustar-los en línia amb <code>&lt;svg&gt;</code>: heretes els colors del CSS, es poden fer servir amb lectors de pantalla i no cal cap crida extra.</p>
           `,
           code: `<figure>
-  <object data="guia.pdf" type="application/pdf" width="100%" height="420">
+  <object data="docs/guia.pdf" type="application/pdf" width="100%" height="420">
     <p>La previsualització no està disponible.
-      <a href="guia.pdf" download>Descarrega la guia en PDF</a>.</p>
+      <a href="docs/guia.pdf" download>Descarrega la guia en PDF</a>.</p>
   </object>
   <figcaption>Guia del curs en PDF.</figcaption>
 </figure>

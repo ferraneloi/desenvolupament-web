@@ -53,8 +53,8 @@ export default {
     <nav aria-label="Navegació principal">
       <ul>
         <li><a href="/">Inici</a></li>
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="/contacte">Contacte</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
       </ul>
     </nav>
   </header>
@@ -80,10 +80,10 @@ export default {
     <span>5 estrelles</span>
 
     <!-- Imatge amb text alternatiu descriptiu -->
-    <img src="grafic.png" alt="Gràfic de vendes de gener a març, amb tendència creixent">
+    <img src="images/grafic.png" alt="Gràfic de vendes de gener a març, amb tendència creixent">
 
     <!-- Imatge decorativa sense text alternatiu -->
-    <img src="separador.png" alt="">
+    <img src="images/separador.png" alt="">
   </main>
 
   <aside aria-label="Articles relacionats">
@@ -204,7 +204,7 @@ export default {
 &lt;nav id="nav" hidden&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href="/"&gt;Inici&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="blog.html"&gt;Blog&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;
 &lt;main id="main"&gt;
@@ -427,7 +427,7 @@ Sitemap: https://desenvolupament-web.vercel.app/sitemap.xml
   &lt;link rel="canonical" href="https://labotiga.cat/productes/camera-mirrorless-24mp"&gt;
   &lt;meta property="og:type" content="product"&gt;
   &lt;meta property="og:title" content="Càmera Mirrorless 24MP"&gt;
-  &lt;meta property="og:image" content="/images/camera.jpg"&gt;
+  &lt;meta property="og:image" content="https://exemple.cat/images/camera.jpg"&gt;
   &lt;meta property="product:price:amount" content="599"&gt;
   &lt;meta property="product:price:currency" content="EUR"&gt;
   &lt;script type="application/ld+json"&gt;
@@ -711,15 +711,15 @@ dataInput.addEventListener('change', () => {
           lang: "html",
           code: `<!-- Imatge bàsica per densitat de píxels -->
 <img
-  src="logo.png"
-  srcset="logo.png 1x,
-          logo@2x.png 2x,
-          logo@3x.png 3x"
+  src="images/logo-web.png"
+  srcset="images/logo-web.png 1x,
+          images/logo-web@2x.png 2x,
+          images/logo-web@3x.png 3x"
   alt="Logo de l'empresa"
   width="200"
   height="80">
 
-<!-- Si el dispositiu és Retina, carregarà logo@2x.png -->`,
+<!-- Si el dispositiu és Retina, carregarà logo-web@2x.png (ho veuràs a l'etiqueta «2x») -->`,
           codeTitle: "srcset-densitat.html",
         },
         {
@@ -731,29 +731,31 @@ dataInput.addEventListener('change', () => {
           lang: "html",
           code: `<!-- Imatge responsiva completa -->
 <img
-  src="foto-800.jpg"
+  src="images/foto-800.jpg"
   srcset="
-    foto-400.jpg   400w,
-    foto-800.jpg   800w,
-    foto-1200.jpg 1200w,
-    foto-2000.jpg 2000w
+    images/foto-400.jpg   400w,
+    images/foto-800.jpg   800w,
+    images/foto-1200.jpg 1200w,
+    images/foto-2000.jpg 2000w
   "
   sizes="
     (max-width: 480px) 100vw,
     (max-width: 1024px) 50vw,
     800px
   "
-  alt="Paisatge de muntanya a la tardor"
+  alt="Fiord d'aigua blava entre muntanyes rocoses"
+  width="800"
+  height="533"
   loading="lazy"
   decoding="async">
 
 <!--
   El navegador calcularà:
   (Exemples amb densitat 1x; en pantalles 2x es multiplica per 2)
-  - Pantalla de 375px → necessita 375px → tria foto-400.jpg
-  - Tablet 768px a 50vw → necessita 384px → tria foto-400.jpg
-  - Desktop 1440px a 800px → necessita 800px → tria foto-800.jpg
-  - Desktop Retina (2x) a 800px → necessita 1600px → tria foto-2000.jpg
+  - Pantalla de 375px → necessita 375px → tria images/foto-400.jpg
+  - Tablet 768px a 50vw → necessita 384px → tria images/foto-400.jpg
+  - Desktop 1440px a 800px → necessita 800px → tria images/foto-800.jpg
+  - Desktop Retina (2x) a 800px → necessita 1600px → tria images/foto-2000.jpg
 -->`,
           codeTitle: "srcset-sizes.html",
         },
@@ -769,19 +771,19 @@ dataInput.addEventListener('change', () => {
   <!-- Mòbil: imatge vertical i retallada -->
   <source
     media="(max-width: 600px)"
-    srcset="hero-mobile.webp 600w, hero-mobile@2x.webp 1200w"
+    srcset="images/hero-mobile.webp 600w, images/hero-mobile@2x.webp 1200w"
     type="image/webp">
 
   <!-- Tablet i desktop: imatge panoràmica -->
   <source
     media="(min-width: 601px)"
-    srcset="hero-desktop.webp 1200w, hero-desktop@2x.webp 2400w"
+    srcset="images/hero-desktop.webp 1200w, images/hero-desktop@2x.webp 2400w"
     type="image/webp">
 
   <!-- Fallback per a navegadors sense WebP -->
   <img
-    src="hero-desktop.jpg"
-    alt="Equip treballant en una oficina lluminosa"
+    src="images/hero-desktop.jpg"
+    alt="Paisatge de muntanya: retrat en mòbil, panoràmica en escriptori"
     width="1200"
     height="600"
     loading="eager"
@@ -790,9 +792,9 @@ dataInput.addEventListener('change', () => {
 
 <!-- Formats moderns amb fallback: AVIF > WebP > JPEG -->
 <picture>
-  <source type="image/avif" srcset="foto.avif">
-  <source type="image/webp" srcset="foto.webp">
-  <img src="foto.jpg" alt="Descripció de la foto" width="800" height="600">
+  <source type="image/avif" srcset="images/foto.avif">
+  <source type="image/webp" srcset="images/foto.webp">
+  <img src="images/foto.jpg" alt="Descripció de la foto" width="800" height="600">
 </picture>`,
           codeTitle: "picture-art-direction.html",
         },
@@ -814,23 +816,23 @@ dataInput.addEventListener('change', () => {
           lang: "html",
           code: `<!-- Imatge hero: màxima prioritat, sense lazy -->
 <img
-  src="hero.webp"
-  alt="Portada del producte"
+  src="images/hero.webp"
+  alt="Penya-segat de roca envoltat de bosc"
   width="1200"
   height="600"
   fetchpriority="high"
   decoding="sync">
 
 <!-- Imatges de galeria: lazy loading -->
-<img src="galeria-1.webp" alt="Foto 1" loading="lazy" decoding="async" width="400" height="300">
-<img src="galeria-2.webp" alt="Foto 2" loading="lazy" decoding="async" width="400" height="300">
-<img src="galeria-3.webp" alt="Foto 3" loading="lazy" decoding="async" width="400" height="300">
+<img src="images/galeria-1.webp" alt="Foto 1" loading="lazy" decoding="async" width="400" height="300">
+<img src="images/galeria-2.webp" alt="Foto 2" loading="lazy" decoding="async" width="400" height="300">
+<img src="images/galeria-3.webp" alt="Foto 3" loading="lazy" decoding="async" width="400" height="300">
 
 <!-- Precarregar la imatge LCP al head (molt recomanat) -->
 <!--
 <link rel="preload" as="image"
-  href="hero.webp"
-  imagesrcset="hero-800.webp 800w, hero-1600.webp 1600w"
+  href="images/hero.webp"
+  imagesrcset="images/hero-800.webp 800w, images/hero-1600.webp 1600w"
   imagesizes="100vw">
 -->`,
           codeTitle: "imatges-rendiment.html",
@@ -844,13 +846,13 @@ dataInput.addEventListener('change', () => {
   <li>Galeria: 4 imatges amb lazy loading, decoding async, srcset per a 1x i 2x</li>
   <li>Totes les imatges han de tenir width, height i alt adequats</li>
 </ul>`,
-        hint: `<p>L'estructura de la galeria seria: <code>&lt;img src="foto.jpg" srcset="foto.jpg 1x, foto@2x.jpg 2x" loading="lazy" decoding="async" width="400" height="300" alt="..."&gt;</code>. El <code>width</code> i <code>height</code> han de correspondre a les dimensions reals de la imatge.</p>`,
+        hint: `<p>L'estructura de la galeria seria: <code>&lt;img src="images/foto.jpg" srcset="images/foto.jpg 1x, images/foto@2x.jpg 2x" loading="lazy" decoding="async" width="400" height="300" alt="..."&gt;</code>. El <code>width</code> i <code>height</code> han de correspondre a les dimensions reals de la imatge.</p>`,
         solution: `<pre><code>&lt;picture&gt;
-  &lt;source type="image/avif" media="(max-width:600px)" srcset="hero-m.avif"&gt;
-  &lt;source type="image/avif" srcset="hero.avif"&gt;
-  &lt;source type="image/webp" media="(max-width:600px)" srcset="hero-m.webp"&gt;
-  &lt;source type="image/webp" srcset="hero.webp"&gt;
-  &lt;img src="hero.jpg" alt="..." width="1200" height="600" fetchpriority="high"&gt;
+  &lt;source type="image/avif" media="(max-width:600px)" srcset="images/hero-m.avif"&gt;
+  &lt;source type="image/avif" srcset="images/hero.avif"&gt;
+  &lt;source type="image/webp" media="(max-width:600px)" srcset="images/hero-m.webp"&gt;
+  &lt;source type="image/webp" srcset="images/hero.webp"&gt;
+  &lt;img src="images/hero.jpg" alt="..." width="1200" height="600" fetchpriority="high"&gt;
 &lt;/picture&gt;</code></pre>`,
       },
     },
@@ -881,7 +883,7 @@ dataInput.addEventListener('change', () => {
           `,
           lang: "html",
           code: `<!-- Ús del component -->
-<comprador-badge nom="Anna García" rol="Administradora" avatar="anna.jpg">
+<comprador-badge nom="Anna García" rol="Administradora" avatar="images/anna.jpg">
 </comprador-badge>
 
 <script>
@@ -941,7 +943,7 @@ dataInput.addEventListener('change', () => {
           code: `<targeta-producte
   nom="Càmera Mirrorless"
   preu="599"
-  imatge="camera.jpg">
+  imatge="images/camera.jpg">
 </targeta-producte>
 
 <script>
@@ -1022,7 +1024,7 @@ dataInput.addEventListener('change', () => {
     Recorda que les comandes realitzades abans de les 14h
     s'envien el mateix dia.
   </p>
-  <a slot="accio" href="/enviaments">Més informació</a>
+  <a slot="accio" href="enviaments.html">Més informació</a>
 </targeta-info>
 
 <script>
@@ -1155,13 +1157,13 @@ customElements.define('comptador-interactiu', ComptadorInteractiu);</code></pre>
           `,
           lang: "html",
           code: `<!-- Imatge hero: sense lazy (above-the-fold) -->
-<img src="hero.webp" alt="Portada" width="1200" height="600"
+<img src="images/hero.webp" alt="Portada" width="1200" height="600"
   fetchpriority="high">
 
 <!-- Imatges de galeria: lazy loading -->
-<img src="foto-1.webp" alt="Foto 1" width="400" height="300" loading="lazy">
-<img src="foto-2.webp" alt="Foto 2" width="400" height="300" loading="lazy">
-<img src="foto-3.webp" alt="Foto 3" width="400" height="300" loading="lazy">
+<img src="images/foto-1.webp" alt="Foto 1" width="400" height="300" loading="lazy">
+<img src="images/foto-2.webp" alt="Foto 2" width="400" height="300" loading="lazy">
+<img src="images/foto-3.webp" alt="Foto 3" width="400" height="300" loading="lazy">
 
 <!-- Iframe de mapa o vídeo: lazy loading (estalvia molt) -->
 <iframe
@@ -1198,18 +1200,18 @@ customElements.define('comptador-interactiu', ComptadorInteractiu);</code></pre>
   <link rel="dns-prefetch" href="https://analytics.example.com">
 
   <!-- Preload: carregar la font abans que el CSS la demani -->
-  <link rel="preload" href="/fonts/inter-var.woff2"
+  <link rel="preload" href="fonts/inter-var.woff2"
     as="font" type="font/woff2" crossorigin>
 
   <!-- Preload: imatge hero (LCP) -->
-  <link rel="preload" href="/img/hero.webp" as="image">
+  <link rel="preload" href="images/hero.webp" as="image">
 
   <!-- Preload: script crític -->
-  <link rel="preload" href="/js/app.js" as="script">
+  <link rel="preload" href="js/app.js" as="script">
 
   <!-- Prefetch: recurs que caldrà a la pàgina de producte -->
-  <link rel="prefetch" href="/js/producte.js" as="script">
-  <link rel="prefetch" href="/img/producte-1.webp" as="image">
+  <link rel="prefetch" href="js/producte.js" as="script">
+  <link rel="prefetch" href="images/producte-1.webp" as="image">
 </head>`,
           codeTitle: "resource-hints.html",
         },
@@ -1238,18 +1240,18 @@ customElements.define('comptador-interactiu', ComptadorInteractiu);</code></pre>
 
   <!-- Defer: s'executa quan el DOM és llest, en ordre -->
   <!-- Bo per a: scripts que manipulen el DOM -->
-  <script defer src="/js/main.js"></script>
-  <script defer src="/js/components.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/components.js"></script>
   <!-- main.js s'executa abans que components.js (ordre garantit) -->
 
   <!-- Mòdul: defer per defecte, sempre -->
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </head>
 
 <!-- Alternativa clàssica: scripts al final del body (sense defer) -->
 <body>
   <!-- contingut... -->
-  <script src="/js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>`,
           codeTitle: "async-defer.html",
         },
@@ -1268,7 +1270,7 @@ customElements.define('comptador-interactiu', ComptadorInteractiu);</code></pre>
           },
           lang: "html",
           code: `<!-- Evitar CLS: reserva espai per a imatges -->
-<img src="foto.jpg" alt="..." width="800" height="600">
+<img src="images/foto.jpg" alt="..." width="800" height="600">
 <!-- width/height permeten al navegador reservar l'espai -->
 
 <!-- Fonts: swap evita el text invisible; per reduir el salt quan arriba
@@ -1276,7 +1278,7 @@ customElements.define('comptador-interactiu', ComptadorInteractiu);</code></pre>
 <style>
   @font-face {
     font-family: 'Inter';
-    src: url('/fonts/inter.woff2') format('woff2');
+    src: url('fonts/inter.woff2') format('woff2');
     font-display: swap; /* Mostra text amb font de sistema mentre carrega */
     font-weight: 100 900;
   }
@@ -1313,10 +1315,10 @@ customElements.define('comptador-interactiu', ComptadorInteractiu);</code></pre>
         hint: `<p>L'ordre al head hauria de ser: 1) charset i viewport, 2) preconnect, 3) preload font, 4) preload imatge hero, 5) CSS, 6) scripts async (analytics), 7) scripts defer (app). Els resource hints sense as="..." no funcionen.</p>`,
         solution: `<pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin&gt;
-&lt;link rel="preload" href="/img/hero-blog.webp" as="image"&gt;
+&lt;link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="preload" href="images/hero-blog.webp" as="image"&gt;
 &lt;script async src="https://analytics.example.com/script.js"&gt;&lt;/script&gt;
-&lt;script defer src="/js/app.js"&gt;&lt;/script&gt;
+&lt;script defer src="js/app.js"&gt;&lt;/script&gt;
 &lt;!-- ... --&gt;
 &lt;iframe src="https://comentaris.example.com" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>`,
       },

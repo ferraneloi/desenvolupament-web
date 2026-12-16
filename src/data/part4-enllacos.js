@@ -20,7 +20,7 @@ export default {
             <p><code>&lt;a&gt;</code> és l'element d'enllaç i <code>href</code> (hypertext reference) és el destí. Sense <code>href</code> no és un enllaç, només un text.</p>
             <ul>
               <li>Adreça absoluta: <code>https://exemple.com/pagina</code>.</li>
-              <li>Adreça relativa: <code>contacte.html</code> o <code>../imatges/foto.jpg</code>.</li>
+              <li>Adreça relativa: <code>contacte.html</code> o <code>../images/foto.jpg</code>.</li>
               <li>Secció del mateix document: <code>#seccio-2</code>.</li>
               <li>Correu: <code>mailto:hola@exemple.cat</code>.</li>
               <li>Telèfon: <code>tel:+34930000000</code>.</li>
@@ -47,16 +47,17 @@ export default {
 ├── contacte.html
 ├── css/
 │   └── estils.css
-├── img/
+├── images/
 │   └── logo.png
 └── blog/
     └── article.html</code></pre>
             <ul>
-              <li><strong>Ruta relativa</strong> ➜ parteix de la carpeta del fitxer actual. Des d'<code>index.html</code>: <code>contacte.html</code>, <code>img/logo.png</code> o <code>blog/article.html</code>.</li>
-              <li><code>../</code> ➜ puja una carpeta. Des de <code>blog/article.html</code>, el logotip és <code>../img/logo.png</code>.</li>
-              <li><strong>Ruta des de l'arrel</strong> ➜ comença amb <code>/</code> i parteix de l'arrel del lloc: <code>/img/logo.png</code> funciona des de qualsevol pàgina, però només quan el lloc està servit per un servidor (no amb doble clic al fitxer).</li>
-              <li><strong>Ruta absoluta</strong> ➜ l'adreça completa amb el domini: <code>https://exemple.cat/img/logo.png</code>. És la que fas servir per enllaçar altres webs.</li>
+              <li><strong>Ruta relativa</strong> ➜ parteix de la carpeta del fitxer actual. Des d'<code>index.html</code>: <code>contacte.html</code>, <code>images/logo.png</code> o <code>blog/article.html</code>.</li>
+              <li><code>../</code> ➜ puja una carpeta. Des de <code>blog/article.html</code>, el logotip és <code>../images/logo.png</code>.</li>
+              <li><strong>Ruta des de l'arrel</strong> ➜ comença amb <code>/</code> i parteix de l'arrel del lloc: <code>/images/logo.png</code> funciona des de qualsevol pàgina, però només quan el lloc està servit per un servidor (no amb doble clic al fitxer).</li>
+              <li><strong>Ruta absoluta</strong> ➜ l'adreça completa amb el domini: <code>https://exemple.cat/images/logo.png</code>. És la que fas servir per enllaçar altres webs.</li>
             </ul>
+            <p>Per als fitxers del teu propi web, fes servir <strong>rutes relatives</strong>: és el que fan tots els exemples d'aquest curs (<code>images/foto.jpg</code>), i així el projecte funciona igual al teu ordinador, en una subcarpeta o a qualsevol servidor.</p>
             <p>Dos consells que estalvien molts errors: escriu els noms de fitxer en minúscules i sense espais ni accents (<code>sobre-mi.html</code>), i recorda que als servidors <code>Logo.png</code> i <code>logo.png</code> són fitxers diferents.</p>
           `,
           code: `<!-- Des de blog/article.html -->
@@ -65,7 +66,7 @@ export default {
 <a href="../index.html">Torna a l'inici</a>
 <a href="../contacte.html">Contacte</a>
 
-<img src="../img/logo.png" alt="Logotip del web">
+<img src="../images/logo.png" alt="Logotip del web">
 
 <!-- Absoluta: un altre lloc web -->
 <a href="https://developer.mozilla.org/ca/">MDN en català</a>`,
@@ -100,7 +101,7 @@ export default {
 <h2 id="introduccio">Introducció</h2>
 <p>...</p>
 
-<a href="apunts.pdf" download="apunts-html.pdf">Descarrega els apunts en PDF</a>
+<a href="docs/apunts.pdf" download="apunts-html.pdf">Descarrega els apunts en PDF</a>
 
 <p><a href="#top">Torna a dalt</a></p>`,
         },

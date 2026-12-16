@@ -21,7 +21,7 @@ export default {
             <p>El navegador tria la primera font compatible: per això s'indiquen diverses etiquetes <code>&lt;source&gt;</code> amb formats diferents. Si no en troba cap, mostra el text alternatiu.</p>
           `,
           code: `<audio controls loop preload="metadata">
-  <source src="/audio/audio-exemple.mp3" type="audio/mpeg">
+  <source src="audio/audio-exemple.mp3" type="audio/mpeg">
   El teu navegador no pot reproduir aquest àudio.
 </audio>`,
         },
@@ -37,7 +37,7 @@ export default {
             <p>Com a les imatges, indica <code>width</code> i <code>height</code> per evitar salts de maquetació.</p>
           `,
           code: `<video controls width="640" height="360"
-       poster="/images/picsum-1043-640x360.jpg"
+       poster="images/picsum-1043-640x360.jpg"
        preload="metadata">
   <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
   <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
@@ -53,11 +53,11 @@ export default {
           `,
           code: `<video controls width="640" height="360">
   <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-  <track kind="captions" src="subtitols.vtt" srclang="ca" label="Català" default>
-  <track kind="descriptions" src="descripcions.vtt" srclang="ca">
+  <track kind="captions" src="video/subtitols.vtt" srclang="ca" label="Català" default>
+  <track kind="descriptions" src="video/descripcions.vtt" srclang="ca">
 </video>
 
-<audio controls src="/audio/podcast.mp3" aria-label="Episodi 1 del podcast del curs"></audio>`,
+<audio controls src="audio/podcast.mp3" aria-label="Episodi 1 del podcast del curs"></audio>`,
         },
       ],
       exercise: {
@@ -442,7 +442,7 @@ export default {
   <button type="reset">Esborra</button>
   <button type="button">Botó lliure</button>
 
-  <input type="image" src="/images/boto-enviar.svg" alt="Enviar" width="32" height="32">
+  <input type="image" src="images/boto-enviar.svg" alt="Enviar" width="32" height="32">
 </form>`,
         },
         {

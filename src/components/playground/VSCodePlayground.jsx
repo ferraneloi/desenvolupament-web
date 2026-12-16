@@ -386,6 +386,16 @@ function buildPreview(files, activeFile, openTabs) {
     }
   }
 
+  // Els exemples dels capítols fan servir rutes relatives (images/foto.jpg).
+  // Si el fitxer no és dins del projecte, es carrega de les carpetes
+  // públiques del web (images/, audio/, video/, docs/).
+  const SITE_ASSETS = "(?:\\./)?((?:images|audio|video|docs)/)";
+  doc = doc
+    .replace(new RegExp(`\\b(src|href|poster|data)=(["'])${SITE_ASSETS}`, "g"), "$1=$2/$3")
+    .replace(new RegExp(`url\\((['"]?)${SITE_ASSETS}`, "g"), "url($1/$2")
+    .replace(/\b(srcset|imagesrcset)=(["'])([^"']*)\2/g, (_match, attr, q, list) =>
+      `${attr}=${q}${list.replace(/(^|,)(\s*)(?:\.\/)?((?:images|audio|video|docs)\/)/g, "$1$2/$3")}${q}`);
+
   // Inject navigation interceptor + console relay
   const helperScript = `<script>
 (function(){

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Check, Copy, Eye, EyeOff, ExternalLink } from "lucide-react";
 import { highlight } from "../../lib/highlightCode.js";
 import { openSectionInPlayground } from "../../lib/playgroundExport.js";
@@ -84,6 +84,15 @@ function jsDoc(code) {
   ].join("\n");
 }
 
+// Petit script que el resultat envia a la pàgina amb la seva alçada,
+// perquè l'iframe s'ajusti al contingut (vídeos, formularis, etc.).
+function autoHeightScript(id) {
+  return `<script>(function(){var id=${JSON.stringify(id)};function send(){var d=document.documentElement;var h=d.getBoundingClientRect().height;if(document.body){var r=document.body.getBoundingClientRect();h=Math.max(h,r.bottom+parseFloat(getComputedStyle(document.body).marginBottom||0));}parent.postMessage({type:"aula-preview-height",id:id,h:h},"*");}if(window.ResizeObserver){new ResizeObserver(send).observe(document.documentElement);}addEventListener("load",send);document.addEventListener("load",send,true);document.addEventListener("loadedmetadata",send,true);setTimeout(send,60);setTimeout(send,600);})();<\/script>`;
+}
+
+const MIN_PREVIEW = 120;
+const MAX_PREVIEW = 900;
+
 function buildPreviewDoc(code, lang, previewHtml, cssCode) {
   if (lang === "css") {
     if (previewHtml && /<html\b[^>]*>/i.test(previewHtml)) {
@@ -152,6 +161,24 @@ export default function CodeBlock({
 }) {
   const [copied, setCopied] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const frameId = useId();
+  const [autoHeight, setAutoHeight] = useState(null);
+
+  useEffect(() => {
+    if (!showPreview || previewHeight) return undefined;
+    let updates = 0;
+    function onMessage(e) {
+      const data = e.data;
+      if (!data || data.type !== "aula-preview-height" || data.id !== frameId) return;
+      // Límit d'actualitzacions: evita un bucle si el contingut fa servir 100vh
+      if (updates > 25) return;
+      updates += 1;
+      const h = Math.min(MAX_PREVIEW, Math.max(MIN_PREVIEW, Math.ceil(data.h) + 2));
+      setAutoHeight((prev) => (prev === h ? prev : h));
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [showPreview, previewHeight, frameId]);
 
   const hasTabs = Boolean((lang === "css" && previewHtml) || (lang === "html" && cssCode));
   const initialTab = defaultTab || (tabsOrder === "html-first" ? "html" : lang === "css" ? "css" : "html");
@@ -284,10 +311,10 @@ export default function CodeBlock({
       {showPreview ? (
         <iframe
           className="code-preview"
-          style={previewHeight ? { height: previewHeight } : undefined}
+          style={previewHeight ? { height: previewHeight } : autoHeight ? { height: `${autoHeight}px` } : undefined}
           title="Resultat de l'exemple"
           sandbox="allow-scripts allow-forms allow-popups"
-          srcDoc={buildPreviewDoc(code, lang, previewHtml, cssCode)}
+          srcDoc={buildPreviewDoc(code, lang, previewHtml, cssCode) + (previewHeight ? "" : autoHeightScript(frameId))}
         />
       ) : null}
     </div>
